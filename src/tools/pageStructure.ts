@@ -9,84 +9,103 @@ export const pageStructureConfig = {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 80%;
-            max-width: 600px;
-            max-height: 80vh;
-            background: #fff;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
             z-index: 1000001;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border-radius: 24px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            font-family: sans-serif;
-            color: #333;
+            font-family: inherit;
+            color: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.3);
         }
         .asw-structure-header {
-            padding: 20px;
-            background: #0848ca;
+            padding: 24px 30px;
+            background: linear-gradient(135deg, #0848ca 0%, #002D80 100%);
             color: #fff;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         .asw-structure-title {
-            font-weight: bold;
-            font-size: 20px;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.02em;
         }
         .asw-structure-close {
             cursor: pointer;
-            font-size: 28px;
+            font-size: 32px;
             line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .asw-structure-close:hover {
+            opacity: 1;
         }
         .asw-structure-content {
-            padding: 24px;
+            padding: 30px;
             overflow-y: auto;
             flex: 1;
         }
         .asw-structure-section {
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
         .asw-structure-section-title {
-            font-size: 16px;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 700;
             text-transform: uppercase;
-            color: #555;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 8px;
+            letter-spacing: 0.1em;
+            color: #0848ca;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(8, 72, 202, 0.1);
+            padding-bottom: 10px;
         }
         .asw-structure-item {
-            padding: 12px 16px;
-            margin: 6px 0;
-            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 10px 0;
+            border-radius: 12px;
             cursor: pointer;
-            transition: background 0.2s, box-shadow 0.2s;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             outline: none;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid transparent;
         }
         .asw-structure-item:hover, .asw-structure-item:focus {
             background: #f0f7ff;
-            color: #0848ca;
-            box-shadow: 0 2px 8px rgba(8, 72, 202, 0.15);
+            border-color: rgba(8, 72, 202, 0.2);
+            box-shadow: 0 8px 20px rgba(8, 72, 202, 0.1);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .asw-structure-item:hover, .asw-structure-item:focus {
+                transform: translateY(-2px);
+            }
         }
         .asw-structure-tag {
-            font-size: 11px;
-            background: #e9ecef;
-            padding: 3px 8px;
-            border-radius: 6px;
+            font-size: 12px;
+            background: #eff1f5;
+            padding: 4px 10px;
+            border-radius: 8px;
             color: #495057;
-            font-family: monospace;
-            font-weight: bold;
+            font-family: inherit;
+            font-weight: 700;
         }
         .asw-structure-text {
-            font-size: 16px;
+            font-size: 17px;
+            font-weight: 500;
             flex: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            color: #333;
         }
         .asw-structure-overlay {
             position: fixed;
@@ -94,7 +113,8 @@ export const pageStructureConfig = {
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 4, 34, 0.4);
+            backdrop-filter: blur(5px);
             z-index: 1000000;
         }
     `

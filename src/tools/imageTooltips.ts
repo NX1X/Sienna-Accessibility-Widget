@@ -13,16 +13,20 @@ export const imageTooltipsConfig = {
             bottom: 100%;
             left: 50%;
             transform: translateX(-50%);
-            background: #333;
+            background: rgba(0, 4, 34, 0.85);
+            backdrop-filter: blur(8px);
             color: #fff;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 12px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Outfit', sans-serif;
             white-space: nowrap;
             z-index: 1000000;
             pointer-events: none;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            margin-bottom: 5px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
         }
     `
 };

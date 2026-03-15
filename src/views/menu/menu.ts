@@ -19,18 +19,27 @@ import { PROFILES } from "../../enum/PROFILE_PRESETS";
 import { t } from "../../i18n";
 
 function renderProfiles() {
-    return PROFILES.map(profile => `
-        <div class="asw-profile-btn" data-key="${profile.key}" role="button" tabindex="0">
-            <div class="asw-profile-icon">
-                ${profile.icon}
+    return PROFILES.map(profile => {
+        const settings = getSettings();
+        const isActive = settings?.states?.activeProfile === profile.key;
+        return `
+            <div class="asw-profile-btn ${isActive ? 'asw-selected' : ''}" 
+                 data-key="${profile.key}" 
+                 role="button" 
+                 tabindex="0"
+                 aria-label="${t(profile.label)}"
+                 aria-pressed="${isActive}">
+                <div class="asw-profile-icon">
+                    ${profile.icon}
+                </div>
+                <div class="asw-profile-content">
+                    <div class="asw-profile-title asw-translate" data-translate="${profile.label}">${t(profile.label)}</div>
+                    <div class="asw-profile-desc asw-translate" data-translate="${profile.description}">${t(profile.description)}</div>
+                </div>
+                <div class="asw-profile-toggle"></div>
             </div>
-            <div class="asw-profile-content">
-                <div class="asw-profile-title asw-translate" data-translate="${profile.label}">${t(profile.label)}</div>
-                <div class="asw-profile-desc asw-translate" data-translate="${profile.description}">${t(profile.description)}</div>
-            </div>
-            <div class="asw-profile-toggle"></div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 export interface IRenderMenuArgs {
