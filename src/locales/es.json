@@ -25,5 +25,18 @@
     "Font Weight": "Grosor de fuente",
     "Dyslexia Font": "Fuente para dislexia",
     "Language": "Idioma",
-    "Open Accessibility Menu": "Abrir menú de accesibilidad"
+    "Open Accessibility Menu": "Abrir menú de accesibilidad",
+    "Accessibility Profiles": "Perfiles de accesibilidad",
+    "Seizure Safe Profile": "Perfil de seguridad para convulsiones",
+    "Stops animations and reduces color saturation.": "Detiene animaciones y reduce la saturación de color.",
+    "Blind Profile": "Perfil para personas ciegas",
+    "Activates the screen reader for auditory navigation.": "Activa el lector de pantalla para navegación auditiva.",
+    "Visually Impaired Profile": "Perfil para discapacidad visual",
+    "Enhances contrast and text size for better visibility.": "Mejora el contraste y el tamaño del texto para una mejor visibilidad.",
+    "ADHD Friendly Profile": "Perfil amigable para TDAH",
+    "Reduces distractions with reading focus tools.": "Reduce distracciones con herramientas de enfoque de lectura.",
+    "Cognitive & Learning Profile": "Perfil cognitivo y de aprendizaje",
+    "Helpful tools for reading and focus.": "Herramientas útiles para lectura y enfoque.",
+    "Motor Impaired Profile": "Perfil para discapacidad motriz",
+    "Optimizes site for keyboard and simplified interaction.": "Optimiza el sitio para teclado e interacción simplificada."
 }

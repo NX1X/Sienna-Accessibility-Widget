@@ -25,5 +25,18 @@
     "Font Weight": "Schriftstärke",
     "Dyslexia Font": "Dyslexie-Schrift",
     "Language": "Sprache",
-    "Open Accessibility Menu": "Barrierefreiheitsmenü öffnen"
+    "Open Accessibility Menu": "Barrierefreiheitsmenü öffnen",
+    "Accessibility Profiles": "Barrierefreiheitsprofile",
+    "Seizure Safe Profile": "Anfallsicheres Profil",
+    "Stops animations and reduces color saturation.": "Stoppt Animationen und reduziert die Farbsättigung.",
+    "Blind Profile": "Blindenprofil",
+    "Activates the screen reader for auditory navigation.": "Aktiviert den Screenreader für die auditive Navigation.",
+    "Visually Impaired Profile": "Sehbehindertenprofil",
+    "Enhances contrast and text size for better visibility.": "Verbessert Kontrast und Textgröße für eine bessere Sichtbarkeit.",
+    "ADHD Friendly Profile": "ADHD-freundliches Profil",
+    "Reduces distractions with reading focus tools.": "Reduziert Ablenkungen mit Tools für den Lesefokus.",
+    "Cognitive & Learning Profile": "Kognitives & Lernprofil",
+    "Helpful tools for reading and focus.": "Hilfreiche Tools zum Lesen und Fokussieren.",
+    "Motor Impaired Profile": "Motorisches Profil",
+    "Optimizes site for keyboard and simplified interaction.": "Optimiert die Website für Tastatur und vereinfachte Interaktion."
 }

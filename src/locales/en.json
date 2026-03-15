@@ -29,5 +29,18 @@
     "Screen Reader": "Screen Reader",
     "Hide Images": "Hide Images",
     "Image Tooltips": "Image Tooltips",
-    "Page Structure": "Page Structure"
+    "Page Structure": "Page Structure",
+    "Accessibility Profiles": "Accessibility Profiles",
+    "Seizure Safe Profile": "Seizure Safe Profile",
+    "Stops animations and reduces color saturation.": "Stops animations and reduces color saturation.",
+    "Blind Profile": "Blind Profile",
+    "Activates the screen reader for auditory navigation.": "Activates the screen reader for auditory navigation.",
+    "Visually Impaired Profile": "Visually Impaired Profile",
+    "Enhances contrast and text size for better visibility.": "Enhances contrast and text size for better visibility.",
+    "ADHD Friendly Profile": "ADHD Friendly Profile",
+    "Reduces distractions with reading focus tools.": "Reduces distractions with reading focus tools.",
+    "Cognitive & Learning Profile": "Cognitive & Learning Profile",
+    "Helpful tools for reading and focus.": "Helpful tools for reading and focus.",
+    "Motor Impaired Profile": "Motor Impaired Profile",
+    "Optimizes site for keyboard and simplified interaction.": "Optimizes site for keyboard and simplified interaction."
 }

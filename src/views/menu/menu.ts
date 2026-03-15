@@ -15,6 +15,23 @@ import renderFilter from "./renderFilter";
 import translateMenu from "./translateMenu";
 
 import { ILanguage, LANGUAGES } from "../../enum/Languages";
+import { PROFILES } from "../../enum/PROFILE_PRESETS";
+import { t } from "../../i18n";
+
+function renderProfiles() {
+    return PROFILES.map(profile => `
+        <div class="asw-profile-btn" data-key="${profile.key}" role="button" tabindex="0">
+            <div class="asw-profile-icon">
+                ${profile.icon}
+            </div>
+            <div class="asw-profile-content">
+                <div class="asw-profile-title asw-translate" data-translate="${profile.label}">${t(profile.label)}</div>
+                <div class="asw-profile-desc asw-translate" data-translate="${profile.description}">${t(profile.description)}</div>
+            </div>
+            <div class="asw-profile-toggle"></div>
+        </div>
+    `).join('');
+}
 
 export interface IRenderMenuArgs {
     container: HTMLElement,
@@ -40,6 +57,7 @@ export function renderMenu({
     $menu.querySelector(".content").innerHTML = renderButtons(ContentButtons);
     $menu.querySelector(".tools").innerHTML = renderButtons(ToolButtons, 'asw-tools');
     $menu.querySelector(".contrast").innerHTML = renderButtons(FilterButtons, 'asw-filter');
+    $menu.querySelector(".profiles").innerHTML = renderProfiles();
 
     $container.querySelectorAll('.asw-menu-close, .asw-overlay').forEach((el: HTMLElement) => {
         el.addEventListener('click', () => {
@@ -65,6 +83,50 @@ export function renderMenu({
             adjustFontSize(fontSize || 1);
 
             saveState({ fontSize });
+        });
+    });
+
+    $menu.querySelectorAll(".asw-profile-btn").forEach((el: HTMLElement) => {
+        el.addEventListener("click", () => {
+            let key = el.dataset.key;
+            let profile = PROFILES.find(p => p.key === key);
+            let isSelected = !el.classList.contains("asw-selected");
+
+            // Deselect all profiles
+            $menu.querySelectorAll(".asw-profile-btn").forEach((pEl: HTMLElement) => {
+                pEl.classList.remove("asw-selected");
+            });
+
+            if (isSelected) {
+                el.classList.add("asw-selected");
+                
+                // Apply profile settings
+                saveState(profile.settings);
+                
+                // Track active profile
+                saveState({ activeProfile: key });
+            } else {
+                // If toggling off, we could either reset everything or just clear the profile flag
+                // UserWay usually just clears the flag but keeps the changes. 
+                // However, for Sienna, let's just clear the activeProfile flag.
+                saveState({ activeProfile: false });
+            }
+
+            // Sync UI for all buttons
+            let updatedSettings = getSettings();
+            $menu.querySelectorAll(".asw-btn").forEach((btn: HTMLElement) => {
+                let btnKey = btn.dataset.key;
+                let active = updatedSettings.states[btnKey];
+                
+                if (btn.classList.contains('asw-filter')) {
+                    btn.classList.toggle('asw-selected', updatedSettings.states.contrast === btnKey);
+                } else {
+                    btn.classList.toggle('asw-selected', !!active);
+                }
+            });
+
+            renderTools();
+            renderFilter();
         });
     });
 
@@ -140,6 +202,9 @@ export function renderMenu({
                 let selector = key === "contrast" ? settings.states[key] : key;
                 $menu.querySelector(`.asw-btn[data-key="${ selector }"]`)?.classList?.add("asw-selected")
             }
+        }
+        if (settings.states.activeProfile) {
+            $menu.querySelector(`.asw-profile-btn[data-key="${ settings.states.activeProfile }"]`)?.classList?.add("asw-selected");
         }
     }
 
