@@ -2,6 +2,7 @@ import stopAnimations from "../../tools/stopAnimations";
 import readableFont from "../../tools/readableFont";
 import { getSettings } from "../../storage";
 import bigCursor from "../../tools/bigCursor";
+import screenReader from "../../tools/screenReader";
 import highlightTitle from "../../tools/highlightTitle";
 import readingGuide from "../../tools/readingGuide";
 import highlightLinks from "../../tools/highlightLinks";
@@ -24,4 +25,5 @@ export default function renderTools() {
     readingGuide(states['readable-guide']);
     stopAnimations(states['stop-animations']);
     bigCursor(states['big-cursor']);
+    screenReader(states['screen-reader']);
 }
