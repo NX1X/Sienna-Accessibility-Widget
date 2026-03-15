@@ -96,7 +96,7 @@ function resetHighlight(element: HTMLElement | null) {
     }
 }
 
-function speakText(text: string, element: HTMLElement) {
+function speakText(text: string, element: HTMLElement, highlight: boolean = true) {
   if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
     if (speechSynthesis.speaking) {
       speechSynthesis.cancel();
@@ -129,25 +129,26 @@ function speakText(text: string, element: HTMLElement) {
       utterance.lang = lang;
 
       utterance.onstart = () => {
-          element.classList.add('asw-reading');
-          
-          // Contrast logic: if text is dark, make it white
-          const computedStyle = window.getComputedStyle(element);
-          const currentColor = computedStyle.color;
-          if (isDark(currentColor)) {
-              element.setAttribute('data-asw-orgColor', element.style.color || '');
-              element.style.setProperty('color', '#ffffff', 'important');
+          if (highlight) {
+              element.classList.add('asw-reading');
+              
+              // Contrast logic: if text is dark, make it white
+              const computedStyle = window.getComputedStyle(element);
+              const currentColor = computedStyle.color;
+              if (isDark(currentColor)) {
+                  element.setAttribute('data-asw-orgColor', element.style.color || '');
+                  element.style.setProperty('color', '#ffffff', 'important');
+              }
+              lastHighlightedElement = element;
           }
-
-          lastHighlightedElement = element;
       };
 
       utterance.onend = () => {
-          resetHighlight(element);
+          if (highlight) resetHighlight(element);
       };
 
       utterance.onerror = () => {
-          resetHighlight(element);
+          if (highlight) resetHighlight(element);
       };
 
       currentUtterance = utterance;
@@ -185,13 +186,13 @@ export default function screenReader(enable = false) {
   });
 
   if (enable) {
-    speakText("Sienna Screen Reader Enabled", document.body);
+    speakText("Sienna Screen Reader Enabled", document.body, false);
 
     (window as any).__asw__onClickScreenReader = (event: MouseEvent) => {
       let clickedElement = event.target as HTMLElement;
 
-      // Don't read if clicking on the widget itself
-      if (clickedElement.closest('.asw-menu') || clickedElement.closest('.asw-menu-btn')) {
+      // Don't read if clicking on the widget itself or any of its children
+      if (clickedElement.closest('.asw-menu') || clickedElement.closest('.asw-menu-btn') || clickedElement.closest('.asw-widget')) {
           return;
       }
 
@@ -222,7 +223,7 @@ export default function screenReader(enable = false) {
       speechSynthesis.cancel();
     }
     
-    speakText("Sienna Screen Reader Disabled", document.body);
+    speakText("Sienna Screen Reader Disabled", document.body, false);
 
     resetHighlight(lastHighlightedElement);
 

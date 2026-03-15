@@ -32,6 +32,10 @@ import ta from "../locales/ta.json";
 import zh_Hans from "../locales/zh-Hans.json";
 import zh_Hant from "../locales/zh-Hant.json";
 import vi from "../locales/vi.json";
+import ur from "../locales/ur.json";
+import th from "../locales/th.json";
+import tl from "../locales/tl.json";
+import sw from "../locales/sw.json";
 
 export interface ILanguage {
   code: string;
@@ -73,6 +77,10 @@ export const LANGUAGE_DICTIONARY = {
   zh_Hans,
   zh_Hant,
   vi,
+  ur,
+  th,
+  tl,
+  sw,
 };
 
 export const LANGUAGES: ILanguage[] = [
@@ -197,20 +205,28 @@ export const LANGUAGES: ILanguage[] = [
     label: "Српски (Serbian Cyrillic)",
   },
   {
-    code: "ta",
-    label: "Tagalog (Filipno)",
-  },
-  {
-    code: "zh_Hans",
-    label: "繁体中文 (Traditional Chinese)",
-  },
-  {
-    code: "zh_Hant",
-    label: "繁體中文 (Traditional Chinese)",
-  },
-  {
     code: "vi",
     label: "Tiếng Việt (Vietnamese)",
+  },
+  {
+    code: "ur",
+    label: "اردو (Urdu)",
+  },
+  {
+    code: "th",
+    label: "ไทย (Thai)",
+  },
+  {
+    code: "tl",
+    label: "Tagalog (Filipino)",
+  },
+  {
+    code: "sw",
+    label: "Kiswahili (Swahili)",
+  },
+  {
+    code: "ta",
+    label: "தமிழ் (Tamil)",
   }
 ];
 

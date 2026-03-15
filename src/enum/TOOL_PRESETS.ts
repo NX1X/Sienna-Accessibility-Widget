@@ -2,6 +2,9 @@ import bigCursorIcon from "../icons/bigCursorIcon.svg"
 import stopAnimationsIcon from "../icons/stopAnimationsIcon.svg"
 import readingGuideIcon from "../icons/readingGuideIcon.svg"
 import screenReaderIcon from "../icons/screenReaderIcon.svg"
+import hideImagesIcon from "../icons/hideImagesIcon.svg"
+import imageTooltipsIcon from "../icons/imageTooltipsIcon.svg"
+import pageStructureIcon from "../icons/pageStructureIcon.svg"
 
 
 export default [
@@ -24,5 +27,20 @@ export default [
         label: 'Reading Guide',
         key: 'readable-guide',
         icon: readingGuideIcon,
+    },
+    {
+        label: 'Hide Images',
+        key: 'hide-images',
+        icon: hideImagesIcon,
+    },
+    {
+        label: 'Image Tooltips',
+        key: 'image-tooltips',
+        icon: imageTooltipsIcon,
+    },
+    {
+        label: 'Page Structure',
+        key: 'page-structure',
+        icon: pageStructureIcon,
     },
 ]

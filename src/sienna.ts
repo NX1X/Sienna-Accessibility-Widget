@@ -29,7 +29,7 @@ export default function sienna(args?: ISeinnaSettings) {
         
         runAccessibility();
     } catch(e) {
-        // silent error
+        console.error("Sienna: Error initializing settings", e);
     }
 
     options = {
