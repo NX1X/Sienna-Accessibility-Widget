@@ -23,10 +23,9 @@ function renderProfiles() {
         const settings = getSettings();
         const isActive = settings?.states?.activeProfile === profile.key;
         return `
-            <div class="asw-profile-btn ${isActive ? 'asw-selected' : ''}" 
+            <button class="asw-profile-btn ${isActive ? 'asw-selected' : ''}" 
                  data-key="${profile.key}" 
-                 role="button" 
-                 tabindex="0"
+                 type="button"
                  aria-label="${t(profile.label)}"
                  aria-pressed="${isActive}">
                 <div class="asw-profile-icon">
@@ -37,7 +36,7 @@ function renderProfiles() {
                     <div class="asw-profile-desc asw-translate" data-translate="${profile.description}">${t(profile.description)}</div>
                 </div>
                 <div class="asw-profile-toggle"></div>
-            </div>
+            </button>
         `;
     }).join('');
 }

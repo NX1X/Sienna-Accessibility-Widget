@@ -4,7 +4,7 @@ import { generateCSSFromConfig } from "../../utils/cssGenerator"
 import { FILTERS } from "../../enum/Filters";
 
 export default function renderFilter() {
-    let { states } = getSettings();
+    let { states = {} } = getSettings();
     let { contrast } = states;
 
     let css = "";

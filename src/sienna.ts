@@ -26,7 +26,7 @@ export default function sienna(args?: ISeinnaSettings) {
             ...options,
             ...settings,
         }
-        
+
         runAccessibility();
     } catch(e) {
         console.error("Sienna: Error initializing settings", e);

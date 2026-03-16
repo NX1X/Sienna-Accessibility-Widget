@@ -14,7 +14,7 @@ import imageTooltips from "../../tools/imageTooltips";
 import pageStructure from "../../tools/pageStructure";
 
 export default function renderTools() {
-    let { states } = getSettings();
+    let { states = {} } = getSettings();
 
     highlightTitle(states['highlight-title']);
     highlightLinks(states['highlight-links']);

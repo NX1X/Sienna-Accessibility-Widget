@@ -3,7 +3,7 @@ import { ISettings } from "./types/ISettings";
 
 let settings: ISettings = {};
 
-export const COOKIE_KEY = "asw";
+export const COOKIE_KEY = "asw-widget";
 
 export function saveState(payload): ISettings {
     const newSettings = {
@@ -22,7 +22,8 @@ export function saveSettings(newSettings: any): void {
         ...settings,
         ...newSettings
     };
-    setCookie(COOKIE_KEY, JSON.stringify(settings));
+    
+    localStorage.setItem(COOKIE_KEY, JSON.stringify(settings));
 }
 
 export function getState(key: string): any {
@@ -43,5 +44,5 @@ export function getSettings(cache: boolean = true): ISettings {
 }
 
 export function getSavedSettings(): string | null {
-    return getCookie(COOKIE_KEY);
+    return localStorage.getItem(COOKIE_KEY);
 }

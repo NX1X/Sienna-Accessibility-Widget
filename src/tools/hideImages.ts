@@ -4,13 +4,12 @@ export const hideImagesConfig = {
     id: 'hide-images',
     enable: false,
     css: `
-        img, svg, picture, video, [style*="background-image"] {
+        img, picture, video {
             visibility: hidden !important;
             opacity: 0 !important;
         }
-        .asw-menu img, .asw-menu svg, .asw-menu-btn svg {
-            visibility: visible !important;
-            opacity: 1 !important;
+        [style*="background-image"] {
+            background-image: none !important;
         }
     `
 };
