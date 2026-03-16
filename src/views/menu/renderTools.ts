@@ -11,7 +11,6 @@ import adjustLineHeight from "../../tools/adjustLineHeight";
 import adjustFontWeight from "../../tools/adjustFontWeight";
 import hideImages from "../../tools/hideImages";
 import imageTooltips from "../../tools/imageTooltips";
-import pageStructure from "../../tools/pageStructure";
 
 export default function renderTools() {
     let { states = {} } = getSettings();
@@ -31,5 +30,4 @@ export default function renderTools() {
     screenReader(states['screen-reader']);
     hideImages(states['hide-images']);
     imageTooltips(states['image-tooltips']);
-    pageStructure(states['page-structure']);
 }

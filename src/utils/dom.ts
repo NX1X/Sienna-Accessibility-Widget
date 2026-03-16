@@ -68,3 +68,24 @@ export function getFullSentence(node: HTMLElement): string {
 
   return sentence.trim();
 }
+
+/**
+ * Scrolls to an element and highlights it temporarily.
+ */
+export function scrollToElement(el: HTMLElement) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const originalOutline = el.style.outline;
+    const originalTransition = el.style.transition;
+
+    el.style.transition = 'outline 0.2s ease';
+    el.style.outline = '4px solid #0848ca';
+    el.style.outlineOffset = '2px';
+
+    setTimeout(() => {
+        el.style.outline = originalOutline;
+        setTimeout(() => {
+            el.style.transition = originalTransition;
+        }, 200);
+    }, 2000);
+}

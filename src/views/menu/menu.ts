@@ -17,6 +17,7 @@ import translateMenu from "./translateMenu";
 import { ILanguage, LANGUAGES } from "../../enum/Languages";
 import { PROFILES } from "../../enum/PROFILE_PRESETS";
 import { t } from "../../i18n";
+import pageStructure from "../../tools/pageStructure";
 
 function renderProfiles() {
     return PROFILES.map(profile => {
@@ -57,7 +58,7 @@ export function renderMenu({
 
     const $menu: HTMLElement = $container.querySelector(".asw-menu");
 
-    if(position?.includes("right")) {
+    if (position?.includes("right")) {
         $menu.style.right = '0px';
         $menu.style.left = 'auto';
     }
@@ -78,7 +79,7 @@ export function renderMenu({
             const margin = 0.1;
 
             let fontSize = getState("fontSize") ?? 1;
-            if(el.classList.contains('asw-minus')) {
+            if (el.classList.contains('asw-minus')) {
                 fontSize -= margin;
             } else {
                 fontSize += margin;
@@ -87,7 +88,7 @@ export function renderMenu({
             fontSize = Math.max(fontSize, 0.1);
             fontSize = Math.min(fontSize, 2);
             fontSize = Number(fontSize.toFixed(2));
-            
+
             adjustFontSize(fontSize || 1);
 
             saveState({ fontSize });
@@ -107,10 +108,10 @@ export function renderMenu({
 
             if (isSelected) {
                 el.classList.add("asw-selected");
-                
+
                 // Apply profile settings
                 saveState(profile.settings);
-                
+
                 // Track active profile
                 saveState({ activeProfile: key });
             } else {
@@ -125,7 +126,7 @@ export function renderMenu({
             $menu.querySelectorAll(".asw-btn").forEach((btn: HTMLElement) => {
                 let btnKey = btn.dataset.key;
                 let active = updatedSettings.states[btnKey];
-                
+
                 if (btn.classList.contains('asw-filter')) {
                     btn.classList.toggle('asw-selected', updatedSettings.states.contrast === btnKey);
                 } else {
@@ -140,11 +141,10 @@ export function renderMenu({
 
     $menu.querySelectorAll(".asw-btn").forEach((el: HTMLElement) => {
         el.addEventListener("click", () => {
-            let key = el.dataset.key;
+            const key = el.dataset.key;
+            const isSelected = !el.classList.contains("asw-selected");
 
-            let isSelected = !el.classList.contains("asw-selected");
-
-            if(el.classList.contains('asw-filter')) {
+            if (el.classList.contains('asw-filter')) {
                 $menu.querySelectorAll('.asw-filter').forEach((el: HTMLElement) => {
                     el.classList.remove('asw-selected');
                 });
@@ -153,11 +153,15 @@ export function renderMenu({
                     contrast: isSelected ? key : false
                 });
 
-                if(isSelected) {
+                if (isSelected) {
                     el.classList.add('asw-selected');
                 }
 
                 renderFilter();
+            } else if (key === "page-structure") {
+                el.classList.toggle('asw-selected', isSelected);
+
+                pageStructure(true);
             } else {
                 el.classList.toggle('asw-selected', isSelected);
 
@@ -174,24 +178,24 @@ export function renderMenu({
         reset();
     });
 
-    
+
     let settings = getSettings();
 
     let fontSize = Number(settings?.states?.fontSize) || 1;
 
-    if(fontSize != 1) {
-        $menu.querySelector(".asw-amount").innerHTML = `${ fontSize * 100 }%`;
+    if (fontSize != 1) {
+        $menu.querySelector(".asw-amount").innerHTML = `${fontSize * 100}%`;
     }
 
     let $lang: HTMLSelectElement = $menu.querySelector("#asw-language");
     $lang.innerHTML = LANGUAGES.map((lang: ILanguage) => `<option value="${lang.code}">${lang.label}</option>`).join('');
 
-    if(settings.lang !== options.lang) {
+    if (settings.lang !== options.lang) {
         saveSettings({
             lang: options.lang
         });
     }
-    
+
     $lang.value = options?.lang || "en";
 
     $lang?.addEventListener("change", () => {
@@ -203,16 +207,16 @@ export function renderMenu({
     });
 
     translateMenu($menu);
-    
-    if(settings.states) {
-        for(let key in settings.states) {
-            if(settings.states[key] && key !== "fontSize") {
+
+    if (settings.states) {
+        for (let key in settings.states) {
+            if (settings.states[key] && key !== "fontSize") {
                 let selector = key === "contrast" ? settings.states[key] : key;
-                $menu.querySelector(`.asw-btn[data-key="${ selector }"]`)?.classList?.add("asw-selected")
+                $menu.querySelector(`.asw-btn[data-key="${selector}"]`)?.classList?.add("asw-selected")
             }
         }
         if (settings.states.activeProfile) {
-            $menu.querySelector(`.asw-profile-btn[data-key="${ settings.states.activeProfile }"]`)?.classList?.add("asw-selected");
+            $menu.querySelector(`.asw-profile-btn[data-key="${settings.states.activeProfile}"]`)?.classList?.add("asw-selected");
         }
     }
 

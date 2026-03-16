@@ -1,6 +1,9 @@
 import { injectToolCSS } from "../utils/cssGenerator";
 import { t } from "../i18n";
-import targetIcon from "../icons/targetIcon";
+import visitIcon from "../icons/visitIcon";
+import toggle from "../utils/toggle";
+import { HEADER_SELECTORS, LANDMARK_SELECTORS, LINKS_SELECTOR } from "../enum/Selectors";
+import { scrollToElement } from "../utils/dom";
 
 export const pageStructureConfig = {
     id: 'page-structure',
@@ -13,7 +16,7 @@ export const pageStructureConfig = {
             transform: translate(-50%, -50%);
             width: 90%;
             max-width: 700px;
-            max-height: 85vh;
+            height: 85vh;
             background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(20px);
             z-index: 1000001;
@@ -27,7 +30,7 @@ export const pageStructureConfig = {
             border: 1px solid rgba(255,255,255,0.3);
         }
         .asw-structure-header {
-            padding: 24px 30px;
+            padding: 15px 20px;
             background: linear-gradient(135deg, #0848ca 0%, #002D80 100%);
             color: #fff;
             display: flex;
@@ -49,9 +52,17 @@ export const pageStructureConfig = {
             border: none;
             color: inherit;
             padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .asw-structure-close:hover {
             opacity: 1;
+        }
+        .asw-structure-close > svg {
+            fill: white !important;
+            width: 24px;
+            height: 24px;
         }
         .asw-structure-content {
             padding: 0;
@@ -99,9 +110,8 @@ export const pageStructureConfig = {
         }
         .asw-tab-panels {
             flex: 1;
-            height: 400px;
             overflow-y: auto;
-            padding: 20px 30px 30px;
+            padding: 10px 20px 30px;
         }
         .asw-tab-content {
             display: block;
@@ -112,15 +122,26 @@ export const pageStructureConfig = {
         .asw-structure-section {
             margin-bottom: 0;
         }
+        .asw-structure-nested-wrapper {
+            margin-left: 24px;
+            border-left: 2px solid rgba(8, 72, 202, 0.2);
+            padding-left: 12px;
+            margin-top: -4px;
+            margin-bottom: 4px;
+            transition: border-color 0.3s ease;
+        }
+        .asw-structure-nested-wrapper:hover {
+            border-left-color: rgba(8, 72, 202, 0.4);
+        }
         .asw-structure-item {
-            padding: 16px 20px;
-            margin: 10px 0;
+            padding: 12px 16px;
+            margin: 8px 0;
             border-radius: 12px;
             cursor: pointer;
-            transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             outline: none;
             background: #fff;
             box-shadow: 0 2px 8px rgba(0,0,0,0.02);
@@ -128,29 +149,26 @@ export const pageStructureConfig = {
             width: 100%;
             text-align: left;
             box-sizing: border-box;
+            position: relative;
         }
-        .asw-structure-item:hover, .asw-structure-item:focus {
+        .asw-structure-item:hover, .asw-structure-item:focus-within {
             background: #f0f7ff;
             border-color: rgba(8, 72, 202, 0.2);
-            box-shadow: 0 8px 20px rgba(8, 72, 202, 0.1);
-        }
-        @media (prefers-reduced-motion: no-preference) {
-            .asw-structure-item:hover, .asw-structure-item:focus {
-                transform: translateY(-2px);
-            }
+            box-shadow: 0 4px 12px rgba(8, 72, 202, 0.08);
         }
         .asw-structure-tag {
-            font-size: 11px;
+            font-size: 10px;
             background: #f1f3f5;
-            padding: 3px 8px;
-            border-radius: 6px;
+            padding: 2px 6px;
+            border-radius: 5px;
             color: #495057;
-            font-family: inherit;
             font-weight: 700;
             text-transform: uppercase;
+            min-width: 24px;
+            text-align: center;
         }
         .asw-structure-text {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 500;
             flex: 1;
             white-space: nowrap;
@@ -158,16 +176,31 @@ export const pageStructureConfig = {
             text-overflow: ellipsis;
             color: #333;
         }
-        .asw-structure-target-icon {
-            color: #0848ca;
-            opacity: 0.5;
+        .asw-structure-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0.4;
             transition: opacity 0.2s;
+        }
+        .asw-structure-item:hover .asw-structure-actions {
+            opacity: 1;
+        }
+        .asw-action-btn {
+            background: transparent;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            border-radius: 6px;
+            color: #666;
+            transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
         }
-        .asw-structure-item:hover .asw-structure-target-icon {
-            opacity: 1;
+        .asw-action-btn:hover {
+            background: rgba(8, 72, 202, 0.1);
+            color: #0848ca;
         }
         .asw-structure-overlay {
             position: fixed;
@@ -183,13 +216,9 @@ export const pageStructureConfig = {
 };
 
 export default function pageStructure(enable = false) {
-    if (!enable) {
-        return;
-    }
-
     injectToolCSS({
         ...pageStructureConfig,
-        enable: true
+        enable
     });
 
     const overlay = document.createElement('div');
@@ -205,7 +234,11 @@ export default function pageStructure(enable = false) {
     header.className = 'asw-structure-header';
     header.innerHTML = `
         <div id="asw-structure-title" class="asw-structure-title">${t('Page Structure')}</div>
-        <button class="asw-structure-close" aria-label="${t('Close')}">&times;</button>
+        <button class="asw-structure-close" aria-label="${t('Close')}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d ="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/>
+            </svg>
+        </button>
     `;
 
     const content = document.createElement('div');
@@ -220,33 +253,55 @@ export default function pageStructure(enable = false) {
 
     const sections: { id: string, name: string, element: HTMLElement }[] = [];
 
-    // Scan for Headings
-    const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+    // Scan for Headings (Hierarchical)
+    const headings = Array.from(document.querySelectorAll(HEADER_SELECTORS.join(', ')));
     if (headings.length > 0) {
         const section = createSection();
+        let lastLevel = 1;
+        let currentParent = section;
+        const parentStack: HTMLElement[] = [section];
+
         headings.forEach(h => {
-            section.appendChild(createItem(h.nodeName, h.textContent || 'Untitled', () => scrollToElement(h as HTMLElement)));
+            const level = parseInt(h.nodeName.substring(1)) || 1;
+
+            if (level > lastLevel) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'asw-structure-nested-wrapper';
+                currentParent.appendChild(wrapper);
+                parentStack.push(wrapper);
+                currentParent = wrapper;
+            } else {
+                while (level < lastLevel && parentStack.length > 1) {
+                    parentStack.pop();
+                    currentParent = parentStack[parentStack.length - 1];
+                    lastLevel--;
+                }
+            }
+
+            const tag = h.nodeName.startsWith('H') ? h.nodeName : 'HDR';
+            currentParent.appendChild(createItem(tag, h.textContent || 'Untitled', () => scrollToElement(h as HTMLElement)));
+            lastLevel = level;
         });
         sections.push({ id: 'headings', name: t('Headings'), element: section });
     }
 
     // Scan for Landmarks
-    const landmarks = Array.from(document.querySelectorAll('nav, main, footer, aside, header, [role="navigation"], [role="main"], [role="contentinfo"], [role="complementary"], [role="banner"]'));
+    const landmarks = Array.from(document.querySelectorAll(LANDMARK_SELECTORS.join(', ')));
     if (landmarks.length > 0) {
         const section = createSection();
         landmarks.forEach(l => {
             const label = l.getAttribute('aria-label') || l.nodeName.toLowerCase();
-            section.appendChild(createItem('Landmark', label, () => scrollToElement(l as HTMLElement)));
+            section.appendChild(createItem('AREA', label, () => scrollToElement(l as HTMLElement)));
         });
         sections.push({ id: 'landmarks', name: t('Landmarks'), element: section });
     }
 
     // Scan for Links
-    const links = Array.from(document.querySelectorAll('a[href]')).filter(a => a.textContent?.trim());
+    const links = Array.from(document.querySelectorAll(LINKS_SELECTOR.join(', '))).filter(a => a.textContent?.trim());
     if (links.length > 0) {
         const section = createSection();
-        links.slice(0, 30).forEach(a => {
-            section.appendChild(createItem('Link', a.textContent || 'Link', () => scrollToElement(a as HTMLElement)));
+        links.slice(0, 50).forEach(a => {
+            section.appendChild(createItem('Link', a.textContent || 'Link', () => scrollToElement(a as HTMLElement), (a as HTMLAnchorElement).href));
         });
         sections.push({ id: 'links', name: t('Links'), element: section });
     }
@@ -269,14 +324,12 @@ export default function pageStructure(enable = false) {
         panel.appendChild(s.element);
 
         btn.addEventListener('click', () => {
-            // Deactivate all
             modal.querySelectorAll('.asw-tab-btn').forEach(b => {
                 b.classList.remove('asw-active');
                 b.setAttribute('aria-selected', 'false');
             });
             modal.querySelectorAll('.asw-tab-content').forEach(p => p.classList.add('asw-hidden'));
 
-            // Activate current
             btn.classList.add('asw-active');
             btn.setAttribute('aria-selected', 'true');
             panel.classList.remove('asw-hidden');
@@ -295,54 +348,81 @@ export default function pageStructure(enable = false) {
     document.body.appendChild(overlay);
     document.body.appendChild(modal);
 
-    const closeHandler = () => {
+    const closePageStructure = () => {
         modal.remove();
         overlay.remove();
+
+        // Remove selected class from the page-structure button
+        const menuContainer = document.querySelector('.asw-menu')?.parentElement;
+        if (menuContainer) {
+            const triggerBtn = menuContainer.querySelector('.asw-btn[data-key="page-structure"]');
+            if (triggerBtn) {
+                triggerBtn.classList.remove('asw-selected');
+            }
+        }
     };
 
-    header.querySelector('.asw-structure-close')?.addEventListener('click', closeHandler);
-    overlay.addEventListener('click', closeHandler);
-}
+    header.querySelector('.asw-structure-close')?.addEventListener('click', closePageStructure);
+    overlay.addEventListener('click', closePageStructure);
 
-function createSection() {
-    const div = document.createElement('div');
-    div.className = 'asw-structure-section';
-    return div;
-}
+    function createSection() {
+        const div = document.createElement('div');
+        div.className = 'asw-structure-section';
+        return div;
+    }
 
-function createItem(tag: string, text: string, onClick: () => void) {
-    const btn = document.createElement('button');
-    btn.className = 'asw-structure-item';
-    btn.innerHTML = `
-        <span class="asw-structure-tag">${tag}</span>
-        <span class="asw-structure-text">${text}</span>
-        <span class="asw-structure-target-icon">${targetIcon}</span>
-    `;
+    function createItem(tag: string, text: string, onClick: () => void, visitUrl?: string) {
+        const item = document.createElement('div');
+        item.className = 'asw-structure-item';
 
-    const handler = () => {
-        onClick();
-        document.querySelector('.asw-structure-modal')?.remove();
-        document.querySelector('.asw-structure-overlay')?.remove();
-    };
+        const content = document.createElement('div');
+        content.style.display = 'flex';
+        content.style.alignItems = 'center';
+        content.style.gap = '12px';
+        content.style.flex = '1';
+        content.style.cursor = 'pointer';
 
-    btn.addEventListener('click', handler);
-    return btn;
-}
+        content.innerHTML = `
+            <span class="asw-structure-tag">${tag}</span>
+            <span class="asw-structure-text">${text}</span>
+        `;
 
-function scrollToElement(el: HTMLElement) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const actions = document.createElement('div');
+        actions.className = 'asw-structure-actions';
 
-    const originalOutline = el.style.outline;
-    const originalTransition = el.style.transition;
+        if (visitUrl) {
+            const vBtn = document.createElement('button');
+            vBtn.className = 'asw-action-btn';
+            vBtn.innerHTML = `
+                <span>${t('Visit link')}</span>
+                <span>${visitIcon}</span>
+            `;
+            vBtn.title = t('Visit link');
+            vBtn.setAttribute('aria-label', t('Visit link'));
+            vBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.open(visitUrl, '_blank');
+            });
+            actions.appendChild(vBtn);
+        }
 
-    el.style.transition = 'outline 0.2s ease';
-    el.style.outline = '4px solid #0848ca';
-    el.style.outlineOffset = '2px';
+        item.appendChild(content);
+        item.appendChild(actions);
 
-    setTimeout(() => {
-        el.style.outline = originalOutline;
-        setTimeout(() => {
-            el.style.transition = originalTransition;
-        }, 200);
-    }, 2000);
+        const handler = () => {
+            onClick();
+            
+            closePageStructure();
+
+            // Hide main menu
+            const menuContainer = document.querySelector('.asw-menu')?.parentElement;
+            if (menuContainer) {
+                toggle(menuContainer as HTMLElement, false);
+            }
+        };
+
+        content.addEventListener('click', handler);
+
+        return item;
+    }
 }
