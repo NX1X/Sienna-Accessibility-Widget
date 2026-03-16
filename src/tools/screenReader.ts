@@ -82,8 +82,25 @@ export default function screenReader(enable = false) {
       let clickedElement = event.target as HTMLElement;
 
       // Don't read if clicking on the widget itself or any of its children
-      if (clickedElement.closest('.asw-menu') || clickedElement.closest('.asw-menu-btn') || clickedElement.closest('.asw-widget')) {
+      if (clickedElement.closest('.asw-menu') || clickedElement.closest('.asw-menu-btn') || clickedElement.closest('.asw-widget') || clickedElement.closest('.asw-structure-modal')) {
         return;
+      }
+
+      // "Look through" strategy: If the clicked element is a container or a link, 
+      // check if there's something more specific underneath it (e.g., a heading covered by a stretched link).
+      const targetsToLookThrough = ['A', 'DIV', 'SECTION', 'ARTICLE'];
+      if (targetsToLookThrough.includes(clickedElement.nodeName)) {
+        const originalPointerEvents = clickedElement.style.pointerEvents;
+        clickedElement.style.pointerEvents = 'none';
+        
+        const elementUnderneath = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement;
+        clickedElement.style.pointerEvents = originalPointerEvents;
+
+        // If something more specific is underneath and it's not a parent/ancestor of the clicked element
+        // (which would happen if we clicked a transparent part of a container)
+        if (elementUnderneath && elementUnderneath !== clickedElement && !clickedElement.contains(elementUnderneath) && !elementUnderneath.contains(clickedElement)) {
+            clickedElement = elementUnderneath;
+        }
       }
 
       const ignoredElements = ["BODY", "HEAD", "HTML"];
