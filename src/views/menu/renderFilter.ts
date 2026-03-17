@@ -1,11 +1,20 @@
 import addStylesheet from "../../utils/addStylesheet";
 import { getSettings, getState } from "../../storage";
 import { generateCSSFromConfig } from "../../utils/cssGenerator"
-import { FILTERS } from "../../enum/Filters";
+import { FILTERS, SVG_FILTERS } from "../../enum/Filters";
 
 export default function renderFilter() {
     let { states = {} } = getSettings();
     let { contrast } = states;
+
+    // Inject SVG filters if not present
+    if (!document.getElementById('asw-filters-svg')) {
+        const div = document.createElement('div');
+        div.id = 'asw-filters-svg';
+        div.style.display = 'none';
+        div.innerHTML = SVG_FILTERS;
+        document.body.appendChild(div);
+    }
 
     let css = "";
 

@@ -41,7 +41,38 @@ export const FILTERS: IFilters = {
         styles: {
             'filter': 'grayscale(100%)'
         }
-    }
+    },
+    'tritanopia': {
+        styles: {
+            'filter': 'url("#asw-tritanopia-filter")'
+        }
+    },
+    'deuteranopia': {
+        styles: {
+            'filter': 'url("#asw-deuteranopia-filter")'
+        }
+    },
+    'protanopia': {
+        styles: {
+            'filter': 'url("#asw-protanopia-filter")'
+        }
+    },
 }
+
+export const SVG_FILTERS = `
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <filter id="asw-protanopia-filter">
+      <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0, 0.558, 0.442, 0, 0, 0, 0, 0.242, 0.758, 0, 0, 0, 0, 0, 1, 0" />
+    </filter>
+    <filter id="asw-deuteranopia-filter">
+      <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0, 0.7, 0.3, 0, 0, 0, 0, 0.3, 0.7, 0, 0, 0, 0, 0, 1, 0" />
+    </filter>
+    <filter id="asw-tritanopia-filter">
+      <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0, 0, 0.433, 0.567, 0, 0, 0, 0.475, 0.525, 0, 0, 0, 0, 0, 1, 0" />
+    </filter>
+  </defs>
+</svg>
+`;
 
 export default FILTERS
