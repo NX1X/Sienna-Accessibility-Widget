@@ -117,10 +117,12 @@ export function renderMenu({
                 // Track active profile
                 saveState({ activeProfile: key });
             } else {
-                // If toggling off, we could either reset everything or just clear the profile flag
-                // UserWay usually just clears the flag but keeps the changes. 
-                // However, for Sienna, let's just clear the activeProfile flag.
-                saveState({ activeProfile: false });
+                // Revert all settings the profile had applied
+                const revertSettings: { [key: string]: any } = {};
+                for (const settingKey in profile.settings) {
+                    revertSettings[settingKey] = settingKey === 'contrast' ? false : false;
+                }
+                saveState({ ...revertSettings, activeProfile: false });
             }
 
             // Sync UI for all buttons

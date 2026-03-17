@@ -3,14 +3,8 @@ import readingGuideIcon from "../icons/readingGuideIcon.svg"
 import screenReaderIcon from "../icons/screenReaderIcon.svg"
 import pageStructureIcon from "../icons/pageStructureIcon.svg"
 import superFocusIcon from "../icons/superFocusIcon.svg"
-import magnifierIcon from "../icons/magnifierIcon.svg"
 
 export default [
-    {
-        label: 'Magnifier',
-        key: 'magnifier',
-        icon: magnifierIcon,
-    },
     {
         label: 'Super Focus',
         key: 'super-focus',

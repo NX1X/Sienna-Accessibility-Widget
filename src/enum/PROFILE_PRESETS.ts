@@ -21,7 +21,7 @@ export const PROFILES: IProfile[] = [
         icon: seizureSafeIcon,
         settings: {
             'stop-animations': true,
-            'low-saturation': true
+            contrast: 'low-saturation',
         }
     },
     {
@@ -30,50 +30,56 @@ export const PROFILES: IProfile[] = [
         description: 'Activates the screen reader for auditory navigation.',
         icon: blindIcon,
         settings: {
-            'screen-reader': true
+            'screen-reader': true,
+            'image-tooltips': true,   // Read alt text aloud on hover
+            'highlight-links': true,  // Screen readers navigate by links
         }
     },
     {
         key: 'visually-impaired',
         label: 'Visually Impaired Profile',
-        description: 'Enhances contrast and text size for better visibility.',
+        description: 'Enhances contrast and readability for low vision.',
         icon: visuallyImpairedIcon,
         settings: {
-            'high-contrast': true,
-            'font-size': 120, // Increase slightly
+            contrast: 'high-contrast',
+            'font-size': 1.2,
             'big-cursor': true,
-            'readable-font': true
+            'readable-font': true,
         }
     },
     {
         key: 'adhd-friendly',
         label: 'ADHD Friendly Profile',
-        description: 'Reduces distractions with reading focus tools.',
+        description: 'Reduces distractions for better focus.',
         icon: adhdFriendlyIcon,
         settings: {
             'readable-guide': true,
-            'stop-animations': true
+            'stop-animations': true,
+            'hide-images': true,      // Remove visual noise
         }
     },
     {
         key: 'cognitive-learning',
         label: 'Cognitive & Learning Profile',
-        description: 'Helpful tools for reading and focus.',
+        description: 'Helpful tools for reading and comprehension.',
         icon: cognitiveLearningIcon,
         settings: {
             'readable-font': true,
             'highlight-title': true,
-            'highlight-links': true
+            'highlight-links': true,
+            'letter-spacing': 1,      // Adds breathing room between letters
+            'line-height': 1,         // More whitespace between lines
         }
     },
     {
         key: 'motor-impaired',
         label: 'Motor Impaired Profile',
-        description: 'Optimizes site for keyboard and simplified interaction.',
+        description: 'Optimizes the site for keyboard-only navigation.',
         icon: motorImpairedIcon,
         settings: {
-            'highlight-links': true,
-            'big-cursor': true
+            'super-focus': true,      // Vital — makes Tab key visible
+            'highlight-links': true,  // Easier to spot clickable targets
+            'big-cursor': true,
         }
     }
 ];
