@@ -3,7 +3,8 @@ import template from "./menu.html";
 
 import FilterButtons from "./FilterButtons";
 import ContentButtons from "./ContentButtons";
-import ToolButtons from "../../enum/TOOL_PRESETS";
+import VisualButtons from "../../enum/VISUAL_PRESETS";
+import ExtraButtons from "../../enum/EXTRA_PRESETS";
 
 import renderButtons from "./renderButtons";
 import toggle from "../../utils/toggle";
@@ -64,7 +65,8 @@ export function renderMenu({
     }
 
     $menu.querySelector(".content").innerHTML = renderButtons(ContentButtons);
-    $menu.querySelector(".tools").innerHTML = renderButtons(ToolButtons, 'asw-tools');
+    $menu.querySelector(".visual-navigation").innerHTML = renderButtons(VisualButtons, 'asw-visual');
+    $menu.querySelector(".tools").innerHTML = renderButtons(ExtraButtons, 'asw-tools');
     $menu.querySelector(".contrast").innerHTML = renderButtons(FilterButtons, 'asw-filter');
     $menu.querySelector(".profiles").innerHTML = renderProfiles();
 

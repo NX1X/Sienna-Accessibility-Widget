@@ -43,7 +43,13 @@ export const magnifierConfig = {
     `
 };
 
+import isMobile from "../utils/isMobile";
+
 export default function magnifier(enable = false) {
+    if (enable && isMobile()) {
+        enable = false;
+    }
+
     let lens = document.querySelector('.asw-magnifier-lens') as HTMLElement;
     let mirror: HTMLElement | null = null;
     let mirrorContent: HTMLElement | null = null;

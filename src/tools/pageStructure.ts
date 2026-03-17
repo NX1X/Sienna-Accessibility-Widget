@@ -208,7 +208,7 @@ export const pageStructureConfig = {
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 4, 34, 0.3);
+            background: rgba(0, 15, 60, 0.3);
             backdrop-filter: blur(8px);
             z-index: 1000000;
         }
