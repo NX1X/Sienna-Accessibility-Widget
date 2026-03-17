@@ -6,6 +6,7 @@ import hideImagesIcon from "../icons/hideImagesIcon.svg"
 import imageTooltipsIcon from "../icons/imageTooltipsIcon.svg"
 import pageStructureIcon from "../icons/pageStructureIcon.svg"
 import superFocusIcon from "../icons/superFocusIcon.svg"
+import magnifierIcon from "../icons/magnifierIcon.svg"
 
 
 export default [
@@ -48,5 +49,10 @@ export default [
         label: 'Super Focus',
         key: 'super-focus',
         icon: superFocusIcon,
+    },
+    {
+        label: 'Magnifier',
+        key: 'magnifier',
+        icon: magnifierIcon,
     },
 ]

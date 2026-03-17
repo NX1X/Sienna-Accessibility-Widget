@@ -12,6 +12,7 @@ import adjustFontWeight from "../../tools/adjustFontWeight";
 import hideImages from "../../tools/hideImages";
 import imageTooltips from "../../tools/imageTooltips";
 import superFocus from "../../tools/superFocus";
+import magnifier from "../../tools/magnifier";
 
 export default function renderTools() {
     let { states = {} } = getSettings();
@@ -32,4 +33,5 @@ export default function renderTools() {
     hideImages(states['hide-images']);
     imageTooltips(states['image-tooltips']);
     superFocus(states['super-focus']);
+    magnifier(states['magnifier']);
 }
