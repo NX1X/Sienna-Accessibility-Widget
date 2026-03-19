@@ -23,6 +23,8 @@ import { PROFILES } from "../../enum/PROFILE_PRESETS";
 import { t } from "../../i18n/translate";
 import pageStructure from "@/tools/pageStructure";
 import renderFilter from "./renderFilter";
+import VISUAL_PRESETS from "@/enum/VISUAL_PRESETS";
+import EXTRA_PRESETS from "@/enum/EXTRA_PRESETS";
 
 function renderProfiles() {
     return PROFILES.map(profile => {
@@ -58,8 +60,8 @@ export default function renderMenu() {
     }
 
     $menu.querySelector(".content").innerHTML = renderButtons(ContentButtons);
-    $menu.querySelector(".visual-navigation").innerHTML = renderButtons(VisualButtons, 'asw-visual');
-    $menu.querySelector(".tools").innerHTML = renderButtons(ExtraButtons, 'asw-tools');
+    $menu.querySelector(".visual-navigation").innerHTML = renderButtons(VISUAL_PRESETS, 'asw-visual');
+    $menu.querySelector(".tools").innerHTML = renderButtons(EXTRA_PRESETS, 'asw-tools');
     $menu.querySelector(".contrast").innerHTML = renderButtons(FilterButtons, 'asw-filter');
     $menu.querySelector(".profiles").innerHTML = renderProfiles();
 
