@@ -27,12 +27,8 @@ Sienna: accessibility widget for websites. easy to install, just copy and paste 
 
 ## 📌 TODO
 
-- Accessibility Profiles
-- Screen Reader
-- Voice Navigation
-- Position of Button
-- Inject Icon in code
-- Support More Languages
+- CSF Friendly
+- Customization
 
 ## 🤝 Contributing
 We welcome contributions from anyone who is interested in improving this. If you would like to contribute, please fork the repository and submit a pull request. ❤️
