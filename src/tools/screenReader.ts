@@ -79,8 +79,6 @@ export default function screenReader(enable = false) {
   });
 
   if (enable) {
-    handleSpeak(t("Sienna Screen Reader Enabled"), document.body, false);
-
     (window as any).__asw__onClickScreenReader = (event: MouseEvent) => {
       let clickedElement = event.target as HTMLElement;
 
@@ -122,7 +120,6 @@ export default function screenReader(enable = false) {
 
     // Only speak the disabled message if it was actually enabled before (optional, but cleaner)
     if ((window as any).__asw__onClickScreenReader) {
-      handleSpeak(t("Sienna Screen Reader Disabled"), document.body, false);
       document.removeEventListener('click', (window as any).__asw__onClickScreenReader, true);
       delete (window as any).__asw__onClickScreenReader;
     }

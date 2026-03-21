@@ -13,9 +13,8 @@ import reset from "./reset";
 import { ILanguage, LANGUAGES } from "../../i18n/Languages";
 
 import css from "./menu.css";
-import enableContrast from "@/tools/enableContrast";
 import { pluginConfig } from "@/globals/pluginConfig";
-import { userSettings, saveUserSettings } from "@/globals/userSettings";
+import { userSettings, saveUserSettings, setUserStateSettings, setUserProfile } from "@/globals/userSettings";
 import { changeLanguage } from "@/i18n/changeLanguage";
 import toggleMenu from "./toggleMenu";
 import { $widget } from "../widget/widget";
@@ -25,6 +24,8 @@ import pageStructure from "@/tools/pageStructure";
 import renderFilter from "./renderFilter";
 import VISUAL_PRESETS from "@/enum/VISUAL_PRESETS";
 import EXTRA_PRESETS from "@/enum/EXTRA_PRESETS";
+import runAccessibility from "./runAccessibility";
+import toggleScreenReader from "./toggleScreenReader";
 
 function renderProfiles() {
     return PROFILES.map(profile => {
@@ -155,17 +156,15 @@ export default function renderMenu() {
                 el.classList.add("asw-selected");
 
                 // Apply profile settings
-                saveUserSettings(profile.settings);
-
-                // Track active profile
-                saveUserSettings({ activeProfile: key });
+                setUserProfile(key, profile.settings);
             } else {
                 // Revert all settings the profile had applied
                 const revertSettings: { [key: string]: any } = {};
                 for (const settingKey in profile.settings) {
                     revertSettings[settingKey] = settingKey === 'contrast' ? false : false;
                 }
-                saveUserSettings({ ...revertSettings, activeProfile: false });
+
+                setUserProfile('', {})
             }
 
             // Sync UI for all buttons
@@ -181,8 +180,11 @@ export default function renderMenu() {
                 }
             });
 
-            renderTools();
-            renderFilter();
+            runAccessibility();
+
+            if(profile.settings['screen-reader']) {
+                toggleScreenReader(userSettings?.states?.['screen-reader']);
+            }
         });
     });
 
@@ -202,7 +204,7 @@ export default function renderMenu() {
                 }
 
                 userSettings.states.contrast = isSelected ? key : false;
-                enableContrast(userSettings.states.contrast);
+                renderFilter();
 
                 saveUserSettings();
 
@@ -219,6 +221,10 @@ export default function renderMenu() {
 
             saveUserSettings();
         });
+    });
+
+    $menu.querySelector(".asw-btn[data-key='screen-reader']").addEventListener("click", () => {
+        toggleScreenReader(userSettings.states['screen-reader']);
     });
 
     $widget.appendChild($container);

@@ -44,8 +44,9 @@ export const FILTERS: IFilters = {
     },
     'tritanopia': {
         styles: {
-            'filter': 'url("#asw-tritanopia-filter")'
-        }
+            'filter': 'url(#asw-tritanopia-filter)'
+        },
+        childrenSelector: ['body']
     },
     'deuteranopia': {
         styles: {
@@ -73,6 +74,8 @@ export const SVG_FILTERS = `
     </filter>
   </defs>
 </svg>
+
+ <div id="filter-overlay"></div>
 `;
 
 export default FILTERS
