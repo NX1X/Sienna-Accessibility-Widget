@@ -42,6 +42,10 @@ export const FILTERS: IFilters = {
             'filter': 'grayscale(100%)'
         }
     },
+
+    /*
+    Bug:
+    filter: (#svg) does not work when its applied to <html> tag. Works fine if its applied to <body/> tag, but it will make fixed position elements wonky.
     'tritanopia': {
         styles: {
             'filter': 'url(#asw-tritanopia-filter)'
@@ -58,6 +62,7 @@ export const FILTERS: IFilters = {
             'filter': 'url("#asw-protanopia-filter")'
         }
     },
+    */
 }
 
 export const SVG_FILTERS = `
