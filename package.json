@@ -5,6 +5,9 @@
   "main": "dist/sienna-accessibility.cjs.js",
   "module": "dist/sienna-accessibility.esm.js",
   "unpkg": "dist/sienna-accessibility.umd.js",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "watch": "node esbuild.config.js --watch",
     "build": "node esbuild.config.js --minify",
