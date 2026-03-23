@@ -1,37 +1,72 @@
-# 👩‍🦽 Sienna: Accessibility Widget for Websites
+# 👩‍🦽 Sienna — Accessibility Widget for Websites
 
 ![Banner Image](banner.png)
 
-[![GitHub license](https://img.shields.io/github/license/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/blob/master/LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/releases)
-[![GitHub issues](https://img.shields.io/github/issues/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/issues)
+[![License](https://img.shields.io/github/license/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/blob/master/LICENSE)
+[![Version](https://img.shields.io/github/v/release/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/releases)
+[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/sienna-accessibility/badge)](https://www.jsdelivr.com/package/npm/sienna-accessibility)
 
-Sienna: accessibility widget for websites. easy to install, just copy and paste the plugin. Fast performance with lightweight plugin (~30kb).
+**Sienna** is a lightweight accessibility widget that helps make websites more usable for everyone — including users with visual impairments, dyslexia, and other accessibility needs.
 
-## 🎉 Getting Started
-[View Demo](https://accessibility-widget.pages.dev)
+Install it in seconds with a simple copy-paste. No dependencies. No setup headaches.
 
-[Install the plugin quickly with just a copy and paste](https://accessibility-widget.pages.dev/#setup)
+---
 
-## 🚀 Features
+## 🚀 Live Demo
 
-✅ **Multilingual Support**: Supports multiple languages to ensure a seamless user experience for all users.
+👉 https://accessibility-widget.pages.dev  
 
-✅ **Dyslexia Font**:  Dyslexia font to make reading easier for dyslexic users.
+---
 
-✅ **Adjustable Font Size and Highlighting Text**: Users can easily adjust the font size and highlight text to their liking, making it easier to read content.
+## ⚡ Quick Install (CDN)
 
-✅ **Color Adjustments, Contrast, Saturation, and Monochrome**: Allows users to customize the color scheme of your website, making it easier for them to read and navigate.
+Add Sienna to your website using jsDelivr:
+```html
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility"></script>
+```
+That’s it. The widget will automatically initialize.
 
-✅ **Reading Guide, Stop Animations, and Big Cursor**: Helpful tools like a reading guide, the ability to stop animations, and a big cursor to make browsing your website easier for users with visual impairments.
+---
 
-## 📌 TODO
+## 💡 Why Sienna?
 
-- CSF Friendly
-- Customization
+- ⚡ Lightweight — fast load, minimal impact
+- 🧩 Plug & play — no configuration required
+- 🌍 Multilingual support
+- ♿ Improves accessibility instantly
+- 🎯 Focused on real usability, not bloat
 
-## 🤝 Contributing
-We welcome contributions from anyone who is interested in improving this. If you would like to contribute, please fork the repository and submit a pull request. ❤️
+---
 
-## 🎓 License
-Sienna is released under the MIT License
+## ✨ Features
+
+✅ **Screen Reader Support**  
+Optimized for screen readers to make your website fully accessible to visually impaired users.
+
+✅ **Dyslexia-Friendly Font**  
+Improve readability for users with dyslexia
+
+✅ **Adjustable Font Size & Text Highlighting**  
+Customize text for better visibility and focus
+
+✅ **Color Controls (Contrast, Saturation, Monochrome)**  
+Adapt your site’s visuals for different accessibility needs
+
+✅ **Reading Guide & Focus Tools**  
+Help users stay oriented while reading
+
+✅ **Stop Animations**  
+Reduce motion for users sensitive to animations
+
+✅ **Big Cursor**  
+Increase cursor visibility for easier navigation
+
+
+## 🛠 Roadmap
+
+- CSF-friendly improvements
+- More customization options
+
+## 📄 License
+
+MIT License — free to use, modify, and distribute
