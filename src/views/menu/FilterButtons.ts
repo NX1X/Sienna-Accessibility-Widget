@@ -39,6 +39,7 @@ export default [
         key: 'dark-contrast',
         icon: darkContrastIcon,
     },
+    /*
     {
         label: 'Protanopia',
         key: 'protanopia',
@@ -54,4 +55,5 @@ export default [
         key: 'tritanopia',
         icon: tritanopiaIcon,
     }
+        */
 ];
