@@ -1,4 +1,3 @@
-// @ts-ignore
 import template from "./menu.html";
 
 import FilterButtons from "./FilterButtons";
