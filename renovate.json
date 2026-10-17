@@ -7,26 +7,26 @@
     "Private copy of bennyluk/Sienna-Accessibility-Widget (MIT), maintained for nx1xlab.dev and blog.nx1xlab.dev.",
     "Same supply-chain rules as the nx1xlab.dev repo: a 14-day cooldown for normal updates, no cooldown for security fixes, majors only on request."
   ],
-  "labels": ["dependencies"],
+  "labels": [
+    "dependencies"
+  ],
   "timezone": "Asia/Jerusalem",
-
   "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
   "prConcurrentLimit": 10,
   "prHourlyLimit": 2,
-
   "osvVulnerabilityAlerts": true,
-
   "ignorePaths": [
     "**/node_modules/**",
     "dist/**"
   ],
-
   "vulnerabilityAlerts": {
     "enabled": true,
     "minimumReleaseAge": "0 days",
-    "labels": ["security"]
+    "labels": [
+      "security"
+    ]
   },
-
   "lockFileMaintenance": {
     "description": [
       "Disabled on purpose, as in nx1xlab.dev: lock file maintenance lets npm pick the newest",
@@ -34,22 +34,31 @@
     ],
     "enabled": false
   },
-
   "packageRules": [
     {
       "description": "Pin GitHub Actions to a full commit SHA and keep the version comment in sync.",
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "pinDigests": true
     },
     {
       "description": "Group the lint toolchain.",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["eslint", "@eslint/*", "typescript-eslint"],
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/*",
+        "typescript-eslint"
+      ],
       "groupName": "eslint"
     },
     {
       "description": "Major version bumps wait for a Dependency Dashboard checkbox.",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
     }
   ]
