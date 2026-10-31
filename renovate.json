@@ -5,7 +5,8 @@
   ],
   "description": [
     "Private copy of bennyluk/Sienna-Accessibility-Widget (MIT), maintained for nx1xlab.dev and blog.nx1xlab.dev.",
-    "Same supply-chain rules as the nx1xlab.dev repo: a 14-day cooldown for normal updates, no cooldown for security fixes, majors only on request."
+    "Same supply-chain rules as the nx1xlab.dev repo: a 14-day cooldown for normal updates, no cooldown for security fixes, majors only on request.",
+    "Renovate merges minor, patch, digest and pin PRs by itself after every check passes, with a merge commit (no co-author lines). platformAutomerge is off: this private repo has no branch protection to hold GitHub auto-merge back."
   ],
   "labels": [
     "dependencies"
@@ -15,6 +16,10 @@
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 10,
   "prHourlyLimit": 2,
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "automergeStrategy": "merge-commit",
   "osvVulnerabilityAlerts": true,
   "ignorePaths": [
     "**/node_modules/**",
@@ -55,11 +60,12 @@
       "groupName": "eslint"
     },
     {
-      "description": "Major version bumps wait for a Dependency Dashboard checkbox.",
+      "description": "Major version bumps wait for a Dependency Dashboard checkbox and are merged by hand.",
       "matchUpdateTypes": [
         "major"
       ],
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }
