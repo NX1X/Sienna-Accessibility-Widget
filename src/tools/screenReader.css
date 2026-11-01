@@ -1,0 +1,7 @@
+.asw-reading {
+    outline: 2px solid #ffeb3b !important;
+    outline-offset: 2px !important;
+    background-color: rgba(255, 235, 59, 0.3) !important;
+    transition: outline 0.2s ease, background-color 0.2s ease !important;
+    color: #000 !important;
+}

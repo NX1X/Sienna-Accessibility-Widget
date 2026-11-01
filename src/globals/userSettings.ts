@@ -9,6 +9,13 @@ export const userSettings: IUserSettings = {
 
 export const STORAGE_KEY = "asw-user-settings";
 
+export function setUserProfile(profile: string, states: ISettingsStates) {
+    userSettings.activeProfile = profile;
+    userSettings.states = states;
+
+    saveUserSettings();
+}
+
 export function setUserStateSettings(state: ISettingsStates) {
     userSettings.states = {
         ...userSettings.states,
