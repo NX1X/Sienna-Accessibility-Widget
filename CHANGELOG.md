@@ -18,6 +18,12 @@ The `-nx1x` suffix means a version from this repository is never the same
 string as an npm release of `sienna-accessibility`. All npm releases from
 2.2.0 on have a proprietary licence. Do not take code or files from them.
 
+## [Unreleased]
+
+### Security
+
+- `minimatch` 11.0.1 through an npm override (GHSA-g3hv-75wg-m249, CVE-2026-118764, published 2026-10-30). eslint and typescript-eslint still declare minimatch 10, which has no fix. Lint, typecheck and build pass with 11.0.1, and `npm audit` reports 0 findings. Development tools only; the released `sienna.js` does not contain minimatch. Remove the override when both declare a fixed minimatch.
+
 ## [2.1.0-nx1x.1] - 2026-11-01
 
 The source is now upstream 2.1.0 (MIT), commit
