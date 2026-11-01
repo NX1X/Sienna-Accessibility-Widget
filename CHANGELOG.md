@@ -8,16 +8,81 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions have the form `<upstream base>-nx1x.<n>`:
 
 - `<upstream base>` is the upstream MIT release that the source is based on.
-  Today it is `2.0.1`. It can never be higher than `2.1.0`, the last upstream
+  Today it is `2.1.0`. It can never be higher than `2.1.0`, the last upstream
   release under the MIT licence.
 - `nx1x.<n>` counts the releases of this copy on that base, from 1.
 
-Examples: `2.0.1-nx1x.1`, then `2.0.1-nx1x.2`. If the MIT source of upstream
-2.1.0 is merged in, the next release is `2.1.0-nx1x.1`.
+Examples: `2.1.0-nx1x.1`, then `2.1.0-nx1x.2`.
 
 The `-nx1x` suffix means a version from this repository is never the same
 string as an npm release of `sienna-accessibility`. All npm releases from
 2.2.0 on have a proprietary licence. Do not take code or files from them.
+
+## [2.1.0-nx1x.1] - Unreleased
+
+The source is now upstream 2.1.0 (MIT), commit
+`8948ff67b66fb102eabd7650c860f24ef3294578`. That commit is the source of npm
+`sienna-accessibility` 2.1.0. Its `LICENSE` is MIT. The 26 upstream commits
+`e574c32..8948ff67` are merged in with their history. All changes of
+`2.0.1-nx1x.1` stay on top. `2.0.1-nx1x.1` was never released.
+
+### Added (from upstream 2.1.0)
+
+- Accessibility profiles: Seizure Safe, Blind, Visually Impaired, ADHD
+  Friendly, Cognitive & Learning and Motor Impaired. A profile turns on a
+  set of tools. Turning it off clears all settings.
+- A working screen reader. It uses the browser's `speechSynthesis` and
+  reads the clicked element aloud.
+- Hide Images, Image Tooltips, Page Structure and Super Focus.
+- A Magnifier tool in the source. Upstream 2.1.0 does not show it in the
+  menu, and this copy does not either.
+- `aria-pressed` and `aria-label` on the menu buttons.
+- New locale strings, and a restyled menu.
+
+### Changed (from upstream 2.1.0)
+
+- Stop Animations also sets `animation: none`, and all its rules are
+  `!important`.
+- Big Cursor and Reading Guide stay off on touch devices.
+- Reset also stops the screen reader.
+
+### Changed
+
+- The `homepage` in `package.json`, and so the bundle header, is now the
+  upstream repository. Before, it was `accessibility-widget.pages.dev`.
+- The cookie fallback now lasts 365 days, as in upstream 2.1.0. Before, it
+  was a session cookie. The cookie is still only used when `localStorage`
+  throws.
+- `index.html` is removed. It only redirected to
+  `accessibility-widget.pages.dev`.
+
+### Fixed
+
+- The screen reader, Super Focus and Magnifier added a new set of event
+  listeners each time any setting changed, and could not remove the old
+  ones. After the screen reader was turned off, clicks were still cancelled
+  and read aloud. Image Tooltips added its listeners to each image again.
+  Each tool now keeps one set of listeners.
+- The selected profile lost its highlight after a page reload.
+- `aria-pressed` kept the value of the first render. It now follows the
+  button state, and Reset sets it to `false`.
+- Type errors and lint findings in the upstream 2.1.0 code.
+  `npm run typecheck` and `npm run lint` report no problems.
+
+### Removed
+
+- The debug `console.log` calls in `renderFilter.ts` and the
+  `console.error` call in `speech.ts`.
+
+### Kept from 2.0.1-nx1x.1
+
+- The dyslexia font loads from `fonts/` next to the widget script, not
+  from `website-widgets.pages.dev`.
+- The footer link goes to the upstream repository, with
+  `rel="noopener noreferrer"`. The menu button is a `<button>`.
+- The language-change fix, strict TypeScript, the ES2020 target and
+  `"private": true`.
+- `scripts/minify-html.js` instead of `html-minifier`.
 
 ## [2.0.1-nx1x.1] - Unreleased
 
