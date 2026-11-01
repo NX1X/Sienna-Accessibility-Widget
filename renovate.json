@@ -6,7 +6,8 @@
   "description": [
     "Private copy of bennyluk/Sienna-Accessibility-Widget (MIT), maintained for nx1xlab.dev and blog.nx1xlab.dev.",
     "Same supply-chain rules as the nx1xlab.dev repo: a 14-day cooldown for normal updates, no cooldown for security fixes, majors only on request.",
-    "Renovate merges minor, patch, digest and pin PRs by itself after every check passes, with a merge commit (no co-author lines). platformAutomerge is off: this private repo has no branch protection to hold GitHub auto-merge back."
+    "Renovate merges minor, patch, digest and pin PRs of GitHub Actions by itself after every check passes, with a merge commit (no co-author lines). platformAutomerge is off: this private repo has no branch protection to hold GitHub auto-merge back.",
+    "npm updates are never merged by Renovate: every npm package runs in the release job before or during the build of sienna.js, so each one can change the released file."
   ],
   "labels": [
     "dependencies"
@@ -58,6 +59,17 @@
         "typescript-eslint"
       ],
       "groupName": "eslint"
+    },
+    {
+      "description": [
+        "No automerge for npm packages, not even lint-only patches. esbuild builds sienna.js and typescript gates it.",
+        "eslint, typescript-eslint and minimatch run in the same release job as the build, before it, so a bad update could change files that the build reads.",
+        "Merge these PRs by hand after a look at the changes."
+      ],
+      "matchManagers": [
+        "npm"
+      ],
+      "automerge": false
     },
     {
       "description": "Major version bumps wait for a Dependency Dashboard checkbox and are merged by hand.",

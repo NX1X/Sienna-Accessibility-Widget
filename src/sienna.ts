@@ -5,6 +5,7 @@ import {
     userSettings,
     getSavedUserSettings
 } from '@/globals/userSettings';
+import { sanitizeSettings } from '@/globals/sanitizeSettings';
 
 import {
     pluginConfig
@@ -21,7 +22,7 @@ export interface ISiennaOptions {
 export default function sienna({
     options
 }: { options: ISiennaOptions }) {
-    const savedSettings = getSavedUserSettings();
+    const savedSettings = sanitizeSettings(getSavedUserSettings());
 
     Object.assign(pluginConfig, options);
     Object.assign(userSettings, savedSettings);

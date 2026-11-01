@@ -40,8 +40,29 @@ another origin than the fonts, serve them with an
 ### Stored data
 
 The widget saves its settings in `localStorage` under the key
-`asw-user-settings`. Only if `localStorage` throws does it use a cookie with
-the same name and `path=/`. The cookie expires after 365 days.
+`asw-user-settings`. Only if `localStorage` throws does it use a cookie
+named `__Host-asw-user-settings`. The cookie has these attributes:
+
+- `Max-Age=31536000` (365 days), `Path=/` and `SameSite=Lax`.
+- `Secure` on `https:` pages and other secure contexts (such as
+  `http://localhost`).
+- The value is the settings JSON, encoded with `encodeURIComponent`.
+
+The `__Host-` prefix makes the browser refuse the cookie without `Secure`,
+with a `Domain`, or with another `Path`. So a sibling subdomain cannot set
+it. On a plain `http:` page that is not a secure context, the browser
+refuses the cookie, and the settings are lost when the page reloads or
+closes.
+
+Releases up to 2.1.0-nx1x.1 used a cookie named `asw-user-settings`. If the
+new cookie is missing, the widget reads the old one once, writes its
+settings under the new name and deletes the old one. The delete works only
+for an old cookie without a `Domain` attribute, as earlier releases wrote
+it. The new cookie always wins over the old one.
+
+The widget checks the stored settings before it uses them. It keeps only a
+known language, a known profile, known tools with on/off values, a known
+contrast filter and a font size from 0.1 to 2. It drops everything else.
 
 ### Local checks
 
@@ -65,7 +86,8 @@ Each GitHub release of this repository has three files:
 `.github/workflows/release.yml` builds them when a tag `v*` is pushed. You
 can also start it by hand (Actions > Release > Run workflow) for a tag that
 exists. It runs lint, typecheck and build, then creates the release. It
-stops if the tag does not match the `package.json` version, if
+stops if the tag commit is not on `master`, if the tag does not match the
+`package.json` version, if
 `CHANGELOG.md` has no section for the version, or if the release exists
 already. It never replaces published files.
 
