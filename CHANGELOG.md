@@ -66,6 +66,13 @@ The source is now upstream 2.1.0 (MIT), commit
 - The selected profile lost its highlight after a page reload.
 - `aria-pressed` kept the value of the first render. It now follows the
   button state, and Reset sets it to `false`.
+- Page Structure put heading text, link text and `aria-label` values from
+  the page into its list as HTML. Markup in that text was parsed, so a
+  page with untrusted headings or links (for example user comments) could
+  run script through it. The text is now set as text.
+- The "Visit link" button in Page Structure opened the link with
+  `window.open(url, '_blank')`, without `noopener`. It now passes
+  `noopener,noreferrer`, and shows only for `http:` and `https:` links.
 - Type errors and lint findings in the upstream 2.1.0 code.
   `npm run typecheck` and `npm run lint` report no problems.
 

@@ -382,15 +382,23 @@ export default function pageStructure(enable = false) {
         content.style.flex = '1';
         content.style.cursor = 'pointer';
 
-        content.innerHTML = `
-            <span class="asw-structure-tag">${tag}</span>
-            <span class="asw-structure-text">${text}</span>
-        `;
+        // The text comes from the page (headings, link text, aria-label).
+        // Set it as text, not HTML, so markup in it is never parsed.
+        const tagEl = document.createElement('span');
+        tagEl.className = 'asw-structure-tag';
+        tagEl.textContent = tag;
+
+        const textEl = document.createElement('span');
+        textEl.className = 'asw-structure-text';
+        textEl.textContent = text;
+
+        content.append(tagEl, textEl);
 
         const actions = document.createElement('div');
         actions.className = 'asw-structure-actions';
 
-        if (visitUrl) {
+        // Only offer "Visit link" for web links, not javascript: or data: URLs.
+        if (visitUrl && /^https?:/i.test(visitUrl)) {
             const vBtn = document.createElement('button');
             vBtn.className = 'asw-action-btn';
             vBtn.innerHTML = `
@@ -401,7 +409,7 @@ export default function pageStructure(enable = false) {
             vBtn.setAttribute('aria-label', t('Visit link'));
             vBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                window.open(visitUrl, '_blank');
+                window.open(visitUrl, '_blank', 'noopener,noreferrer');
             });
             actions.appendChild(vBtn);
         }
