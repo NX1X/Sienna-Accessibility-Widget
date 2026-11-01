@@ -51,7 +51,28 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/tags/${{ steps.tag.outputs.tag }}
+          # Full history and all branches, for the master check below.
+          fetch-depth: 0
           persist-credentials: false
+
+      # Only a commit that is on master can become a release. The tag
+      # commit is used, not GITHUB_SHA: on workflow_dispatch, GITHUB_SHA is
+      # the branch the run was started from. The checkout above fetched
+      # origin/master with its read-only token (fetch-depth: 0).
+      - name: Check that the tag commit is on master
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          tag_commit="$(git rev-parse --verify "refs/tags/$TAG^{commit}")"
+          git rev-parse --verify --quiet refs/remotes/origin/master > /dev/null || {
+            echo "::error::origin/master was not fetched"
+            exit 1
+          }
+          if ! git merge-base --is-ancestor "$tag_commit" refs/remotes/origin/master; then
+            echo "::error::Tag $TAG points at $tag_commit, which is not on master"
+            exit 1
+          fi
+          echo "Tag $TAG ($tag_commit) is on master"
 
       - name: Check that the tag matches package.json
         env:

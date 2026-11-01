@@ -20,9 +20,55 @@ string as an npm release of `sienna-accessibility`. All npm releases from
 
 ## [Unreleased]
 
+## [2.1.0-nx1x.2] - 2026-11-01
+
+Fixes from the security review of 2026-11-01 (L19 to L22).
+
 ### Security
 
+- Stored settings are now checked before use (L19). A new
+  `sanitizeSettings()` keeps only a `lang` from the language list, an
+  `activeProfile` from the profile list, on/off tool states, a `contrast`
+  that is a known filter and a `fontSize` from 0.1 to 2 (else 1). It drops
+  all other keys. Before, a stored `activeProfile` with a quote (`x"]`)
+  made an invalid CSS selector, and the menu did not open. A stored
+  `fontSize` of 500 was used as it was: in Chrome, a 32px heading became
+  10000px high.
+- The menu now finds the active profile button by `dataset.key`. The stored
+  value is no longer put into a CSS selector.
+- A bad cookie no longer stops the widget. Before, one cookie on the page
+  with bad percent-encoding (for example `%E0%A4%A`) threw a `URIError`
+  when `localStorage` was not available, and the widget did not start. Each
+  cookie is now decoded on its own. A value that does not decode or parse
+  gives empty settings.
+- The fallback cookie is now `__Host-asw-user-settings`, with
+  `Max-Age=31536000` (365 days), `Path=/`, `SameSite=Lax`, and `Secure` on
+  secure pages (L20). The value is encoded with `encodeURIComponent`. The
+  `__Host-` prefix stops a sibling subdomain from setting the cookie.
+  On a plain `http:` page that is not a secure context, the browser
+  refuses this cookie.
+- The release workflow now stops if the tag commit is not on `master`
+  (L21). Before, any `v*-nx1x.*` tag on any commit could publish a
+  release.
+- Renovate no longer merges npm updates by itself (L22). Every npm package
+  runs in the release job before or during the build, so each one can
+  change `sienna.js`. GitHub Actions updates still merge by themselves.
 - `minimatch` 11.0.1 through an npm override (GHSA-g3hv-75wg-m249, CVE-2026-118764, published 2026-10-30). eslint and typescript-eslint still declare minimatch 10, which has no fix. Lint, typecheck and build pass with 11.0.1, and `npm audit` reports 0 findings. Development tools only; the released `sienna.js` does not contain minimatch. Remove the override when both declare a fixed minimatch.
+
+### Changed
+
+- The widget reads the old `asw-user-settings` cookie once, writes its
+  settings to `__Host-asw-user-settings` and deletes the old cookie.
+- The release bundle has no source map and no `sourceMappingURL` comment.
+  No map was published, so the comment pointed at nothing. `npm run watch`
+  still writes a source map.
+- The magnifier builds its copy of the page at most once per animation
+  frame. Before, it copied the whole page on each scroll and resize event.
+  The copy no longer has `iframe`, `script`, `video`, `audio`, `object` or
+  `embed` elements, so embedded frames and media do not load again in it.
+  The magnifier is still not in the menu.
+- The font size label in the menu shows a rounded value, for example
+  `110%` instead of `110.00000000000001%`.
 
 ## [2.1.0-nx1x.1] - 2026-11-01
 

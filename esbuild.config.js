@@ -16,7 +16,9 @@ const baseConfig = {
   // source already uses (optional chaining, ??), so esbuild lowers nothing.
   target: 'es2020',
   minify: isMinify,
-  sourcemap: true,
+  // No source map for the minified release bundle: no map is published, so
+  // a sourceMappingURL comment would point at nothing. Watch builds keep it.
+  sourcemap: !isMinify,
   alias: { '@': './src' },
   loader: { '.html': 'text', '.svg': 'text' },
   plugins: [

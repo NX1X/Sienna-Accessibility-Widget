@@ -1,6 +1,6 @@
 {
   "name": "sienna-accessibility",
-  "version": "2.1.0-nx1x.1",
+  "version": "2.1.0-nx1x.2",
   "private": true,
   "description": "Sienna: Accessibility Website Widget",
   "main": "dist/sienna-accessibility.cjs.js",

@@ -50,6 +50,8 @@ import isMobile from "../utils/isMobile";
 let onMouseMove: ((e: MouseEvent) => void) | null = null;
 let onMouseLeave: (() => void) | null = null;
 let onSync: (() => void) | null = null;
+// The pending animation frame of a mirror update, or 0.
+let syncFrame = 0;
 
 function removeHandlers() {
     if (onMouseMove) document.removeEventListener('mousemove', onMouseMove);
@@ -58,6 +60,8 @@ function removeHandlers() {
         window.removeEventListener('scroll', onSync);
         window.removeEventListener('resize', onSync);
     }
+    if (syncFrame) cancelAnimationFrame(syncFrame);
+    syncFrame = 0;
     onMouseMove = null;
     onMouseLeave = null;
     onSync = null;
@@ -106,6 +110,10 @@ export default function magnifier(enable = false) {
             // Remove other transient accessibility elements if they exist
             content.querySelectorAll('.asw-super-focus-highlight, .asw-reading-guide').forEach(el => el.remove());
 
+            // The copy is only a picture. Embedded frames and media would
+            // load again, and play, in the copy.
+            content.querySelectorAll('iframe, script, video, audio, object, embed').forEach(el => el.remove());
+
             mirror.appendChild(content);
         };
 
@@ -138,8 +146,15 @@ export default function magnifier(enable = false) {
             $lens.classList.remove('active');
         };
 
-        // Also update mirror on scroll or resize to keep it in sync
-        onSync = updateMirror;
+        // Also update mirror on scroll or resize to keep it in sync. The
+        // copy of the page is built at most once per animation frame.
+        onSync = () => {
+            if (syncFrame) return;
+            syncFrame = requestAnimationFrame(() => {
+                syncFrame = 0;
+                updateMirror();
+            });
+        };
 
         document.addEventListener('mousemove', onMouseMove);
         document.addEventListener('mouseleave', onMouseLeave);

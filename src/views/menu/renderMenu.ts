@@ -70,7 +70,7 @@ export default function renderMenu() {
 
     const fontSize = Number(states?.fontSize) || 1;
     if (fontSize != 1) {
-        query($menu, ".asw-amount").innerHTML = `${fontSize * 100}%`;
+        query($menu, ".asw-amount").textContent = `${(fontSize * 100).toFixed(0)}%`;
     }
 
     if (states) {
@@ -102,8 +102,14 @@ export default function renderMenu() {
         changeLanguage($lang.value);
     });
 
+    // Match on dataset.key. The stored value never becomes part of a selector.
     if (userSettings.activeProfile) {
-        $menu.querySelector(`.asw-profile-btn[data-key="${userSettings.activeProfile}"]`)?.classList?.add("asw-selected");
+        $menu.querySelectorAll<HTMLElement>(".asw-profile-btn").forEach((el) => {
+            if (el.dataset.key === userSettings.activeProfile) {
+                el.classList.add("asw-selected");
+                el.setAttribute("aria-pressed", "true");
+            }
+        });
     }
 
     // *** Utils ***
