@@ -36,4 +36,24 @@ export default [
         key: 'dark-contrast',
         icon: darkContrastIcon,
     },
+    // Upstream turned these filters off (see Filters.ts). To turn them on,
+    // import protanopiaIcon, deuteranopiaIcon and tritanopiaIcon from
+    // ../../icons/ again.
+    /*
+    {
+        label: 'Protanopia',
+        key: 'protanopia',
+        icon: protanopiaIcon,
+    },
+    {
+        label: 'Deuteranopia',
+        key: 'deuteranopia',
+        icon: deuteranopiaIcon,
+    },
+    {
+        label: 'Tritanopia',
+        key: 'tritanopia',
+        icon: tritanopiaIcon,
+    }
+        */
 ];

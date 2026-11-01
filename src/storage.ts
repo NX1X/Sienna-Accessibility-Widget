@@ -5,8 +5,7 @@ export function saveStorageData(key: string, value: unknown) {
 
     try {
         localStorage.setItem(key, jsonValue);
-    } catch (e) {
-        console.error(e);
+    } catch {
         setCookie(key, jsonValue);
     }
 }
@@ -16,16 +15,14 @@ export function getStorageData(key: string) {
 
     try {
         data = localStorage.getItem(key);
-    } catch (e) {
-        console.error(e);
+    } catch {
         data = getCookie(key);
     }
 
     try {
         // String() keeps the old result: null parses as null, "" throws.
         return JSON.parse(String(data));
-    } catch (e) {
-        console.error(e);
+    } catch {
         return {};
     }
 }

@@ -2,21 +2,27 @@
 
 ![Banner Image](banner.png)
 
-[![GitHub license](https://img.shields.io/github/license/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/blob/master/LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/releases)
-[![GitHub issues](https://img.shields.io/github/issues/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/issues)
+[![License](https://img.shields.io/github/license/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/blob/master/LICENSE)
+[![Version](https://img.shields.io/github/v/release/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/releases)
+[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/sienna-accessibility/badge)](https://www.jsdelivr.com/package/npm/sienna-accessibility)
 
-Sienna: accessibility widget for websites. easy to install, just copy and paste the plugin. Fast performance with lightweight plugin (~30kb).
+**Sienna** is a lightweight accessibility widget that helps make websites more usable for everyone, including users with visual impairments, dyslexia, and other accessibility needs.
+
+Install it in seconds with a simple copy-paste. No dependencies. No setup headaches.
 
 ## About this copy
 
 This repository is a copy of
 [bennyluk/Sienna-Accessibility-Widget](https://github.com/bennyluk/Sienna-Accessibility-Widget)
-under the MIT licence. The source is upstream 2.0.1. Changes are listed in
+under the MIT licence. The source is upstream 2.1.0, commit
+`8948ff67b66fb102eabd7650c860f24ef3294578`. Changes are listed in
 [CHANGELOG.md](CHANGELOG.md), with the version scheme.
 
 Do not take code or files from npm `sienna-accessibility` 2.2.0 or later.
-Those releases have a proprietary licence.
+Those releases have a proprietary licence. The unpinned jsDelivr URL in
+"Quick Install" below serves the newest npm release, so it serves one of
+those releases. Use the `sienna.js` file from a release of this repository
+instead.
 
 ### Dyslexia font
 
@@ -35,8 +41,7 @@ another origin than the fonts, serve them with an
 
 The widget saves its settings in `localStorage` under the key
 `asw-user-settings`. Only if `localStorage` throws does it use a cookie with
-the same name, `path=/`, with no expiry date. That is a session cookie: the
-browser deletes it when the session ends.
+the same name and `path=/`. The cookie expires after 365 days.
 
 ### Local checks
 
@@ -68,15 +73,15 @@ already. It never replaces published files.
 
 1. Create a branch from `master`.
 2. Set the new version, for example:
-   `npm version 2.0.1-nx1x.2 --no-git-tag-version --ignore-scripts`.
+   `npm version 2.1.0-nx1x.2 --no-git-tag-version --ignore-scripts`.
    This changes `package.json` and `package-lock.json`. Follow the version
    scheme in `CHANGELOG.md`.
 3. In `CHANGELOG.md`, give the version its own section,
-   `## [2.0.1-nx1x.2] - YYYY-MM-DD`, with the changes.
+   `## [2.1.0-nx1x.2] - YYYY-MM-DD`, with the changes.
 4. Open a pull request. Merge it when CI passes.
 5. Update your local `master`: `git switch master && git pull --ff-only`.
-6. Create the tag on that commit: `git tag -a v2.0.1-nx1x.2 -m "v2.0.1-nx1x.2"`.
-7. Push only the tag: `git push origin v2.0.1-nx1x.2`.
+6. Create the tag on that commit: `git tag -a v2.1.0-nx1x.2 -m "v2.1.0-nx1x.2"`.
+7. Push only the tag: `git push origin v2.1.0-nx1x.2`.
 8. Open Actions > Release and wait for the run to pass.
 
 If the run fails before the release exists, fix the cause, then start the
@@ -88,46 +93,75 @@ workflow by hand for the same tag. If the tag itself is wrong, delete it
 Download both files and check the checksum:
 
 ```bash
-gh release download v2.0.1-nx1x.2 -R NX1X/Sienna-Accessibility-Widget -p 'sienna.js*'
+gh release download v2.1.0-nx1x.2 -R NX1X/Sienna-Accessibility-Widget -p 'sienna.js*'
 sha256sum -c sienna.js.sha256      # Prints "sienna.js: OK"
 ```
 
 The first line of `sienna.js` names the version, for example
-`Sienna Accessibility Widget v2.0.1-nx1x.2`. It must match the tag.
+`Sienna Accessibility Widget v2.1.0-nx1x.2`. It must match the tag.
 
 The versions have a `-nx1x.<n>` suffix, which semver reads as a
 pre-release. Tools such as Renovate may skip pre-release versions by
 default. A consumer that updates through Renovate may need
 `ignoreUnstable: false` for this dependency. This is not verified yet.
 
-## 🎉 Getting Started
-[View Demo](https://accessibility-widget.pages.dev)
+---
 
-[Install the plugin quickly with just a copy and paste](https://accessibility-widget.pages.dev/#setup)
+## 🚀 Live Demo
 
-## 🚀 Features
+👉 https://accessibility-widget.pages.dev  
 
-✅ **Multilingual Support**: Supports multiple languages to ensure a seamless user experience for all users.
+---
 
-✅ **Dyslexia Font**:  Dyslexia font to make reading easier for dyslexic users.
+## ⚡ Quick Install (CDN)
 
-✅ **Adjustable Font Size and Highlighting Text**: Users can easily adjust the font size and highlight text to their liking, making it easier to read content.
+Add Sienna to your website using jsDelivr:
+```html
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility"></script>
+```
+That’s it. The widget will automatically initialize.
 
-✅ **Color Adjustments, Contrast, Saturation, and Monochrome**: Allows users to customize the color scheme of your website, making it easier for them to read and navigate.
+---
 
-✅ **Reading Guide, Stop Animations, and Big Cursor**: Helpful tools like a reading guide, the ability to stop animations, and a big cursor to make browsing your website easier for users with visual impairments.
+## 💡 Why Sienna?
 
-## 📌 TODO
+- ⚡ Lightweight: fast load, minimal impact
+- 🧩 Plug & play: no configuration required
+- 🌍 Multilingual support
+- ♿ Improves accessibility instantly
+- 🎯 Focused on real usability, not bloat
 
-- Accessibility Profiles
-- Screen Reader
-- Voice Navigation
-- Position of Button
-- Inject Icon in code
-- Support More Languages
+---
 
-## 🤝 Contributing
-We welcome contributions from anyone who is interested in improving this. If you would like to contribute, please fork the repository and submit a pull request. ❤️
+## ✨ Features
 
-## 🎓 License
-Sienna is released under the MIT License
+✅ **Screen Reader Support**  
+Optimized for screen readers to make your website fully accessible to visually impaired users.
+
+✅ **Dyslexia-Friendly Font**  
+Improve readability for users with dyslexia
+
+✅ **Adjustable Font Size & Text Highlighting**  
+Customize text for better visibility and focus
+
+✅ **Color Controls (Contrast, Saturation, Monochrome)**  
+Adapt your site’s visuals for different accessibility needs
+
+✅ **Reading Guide & Focus Tools**  
+Help users stay oriented while reading
+
+✅ **Stop Animations**  
+Reduce motion for users sensitive to animations
+
+✅ **Big Cursor**  
+Increase cursor visibility for easier navigation
+
+
+## 🛠 Roadmap
+
+- CSF-friendly improvements
+- More customization options
+
+## 📄 License
+
+MIT License: free to use, modify, and distribute

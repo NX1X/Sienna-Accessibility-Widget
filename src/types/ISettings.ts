@@ -13,5 +13,6 @@ export interface ISettings {
 export interface IUserSettings {
     lang?: string;
     position?: string;
+    activeProfile?: string;
     states: ISettingsStates;
 }
