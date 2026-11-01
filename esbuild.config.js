@@ -12,6 +12,9 @@ const targetFormat = targetArg ? targetArg.split('=')[1] : 'umd';
 const baseConfig = {
   entryPoints: ['./src/entry.ts'],
   bundle: true,
+  // Keep in step with "target" in tsconfig.json. ES2020 is the syntax the
+  // source already uses (optional chaining, ??), so esbuild lowers nothing.
+  target: 'es2020',
   minify: isMinify,
   sourcemap: true,
   alias: { '@': './src' },

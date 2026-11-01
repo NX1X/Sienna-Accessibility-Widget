@@ -2,6 +2,7 @@ import template from "./widget.html";
 import css from "./widget.css";
 import { openMenu } from "../menu/menu";
 import translateWidget from "../menu/translateWidget";
+import query from "@/utils/query";
 
 import {
     pluginConfig
@@ -14,10 +15,10 @@ export function renderWidget() {
     $widget.classList.add("asw-container");
     $widget.innerHTML = `<style>${css}</style>${template}`;
 
-    const $btn: HTMLElement = $widget.querySelector(".asw-menu-btn");
+    const $btn = query($widget, ".asw-menu-btn");
     Object.assign($btn.style, getButtonStyle());
     
-    $btn?.addEventListener("click", (event) => {
+    $btn.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
         event.stopImmediatePropagation();

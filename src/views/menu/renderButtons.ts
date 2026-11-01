@@ -1,6 +1,10 @@
+export interface IButton {
+    label: string;
+    key: string;
+    icon: string;
+}
 
-
-export default function renderButtons(buttons, btnClass?:string) {
+export default function renderButtons(buttons: IButton[], btnClass?:string) {
     let _html = '';
 
     for(let i = buttons.length; i--;) {

@@ -1,4 +1,4 @@
-export function getScriptDataAttribute(attr) {
+export function getScriptDataAttribute(attr: string) {
     const key = `data-asw-${attr}`;
 
     const script = document.currentScript;

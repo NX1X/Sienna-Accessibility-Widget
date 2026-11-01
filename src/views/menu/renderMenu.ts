@@ -18,31 +18,32 @@ import { userSettings, saveUserSettings } from "@/globals/userSettings";
 import { changeLanguage } from "@/i18n/changeLanguage";
 import toggleMenu from "./toggleMenu";
 import { $widget } from "../widget/widget";
+import query from "@/utils/query";
 
 export default function renderMenu() {
     const $container: HTMLElement = document.createElement("div");
     $container.innerHTML = `<style>${css}</style>` + template;
 
-    const $menu = $container.querySelector(".asw-menu");
+    const $menu = query($container, ".asw-menu");
     if (pluginConfig?.position?.includes("right")) {
         $menu.style.right = '0px';
         $menu.style.left = 'auto';
     }
 
-    $menu.querySelector(".content").innerHTML = renderButtons(ContentButtons);
-    $menu.querySelector(".tools").innerHTML = renderButtons(ToolButtons, 'asw-tools');
-    $menu.querySelector(".contrast").innerHTML = renderButtons(FilterButtons, 'asw-filter');
+    query($menu, ".content").innerHTML = renderButtons(ContentButtons);
+    query($menu, ".tools").innerHTML = renderButtons(ToolButtons, 'asw-tools');
+    query($menu, ".contrast").innerHTML = renderButtons(FilterButtons, 'asw-filter');
 
     // *** States UI Rendering ***
     const states = userSettings?.states;
 
     const fontSize = Number(states?.fontSize) || 1;
     if (fontSize != 1) {
-        $menu.querySelector(".asw-amount").innerHTML = `${fontSize * 100}%`;
+        query($menu, ".asw-amount").innerHTML = `${fontSize * 100}%`;
     }
 
     if (states) {
-        const buttons = Array.from($menu.querySelectorAll('.asw-btn'));
+        const buttons = Array.from($menu.querySelectorAll<HTMLElement>('.asw-btn'));
 
         Object.entries(states).forEach(([key, value]) => {
             if (value && key !== "fontSize") {
@@ -62,12 +63,12 @@ export default function renderMenu() {
         userSettings.lang = "en";
     }
 
-    const $lang = $menu.querySelector("#asw-language");
+    const $lang = query<HTMLSelectElement>($menu, "#asw-language");
     const langOptions = LANGUAGES.map((lang: ILanguage) => `<option value="${lang.code}">${lang.label}</option>`).join('');
     $lang.innerHTML = langOptions;
-    $lang.value = userSettings.lang;
-    $lang.addEventListener("change", (event) => {
-        changeLanguage(event.target.value);
+    $lang.value = userSettings.lang ?? "en";
+    $lang.addEventListener("change", () => {
+        changeLanguage($lang.value);
     });
 
     // *** Utils ***
@@ -80,7 +81,7 @@ export default function renderMenu() {
     );
 
     // *** Controls ***
-    $menu.querySelectorAll(".asw-plus, .asw-minus").forEach((el: HTMLElement) => {
+    $menu.querySelectorAll<HTMLElement>(".asw-plus, .asw-minus").forEach((el) => {
         el.addEventListener("click", () => {
             const difference = 0.1;
 
@@ -95,7 +96,7 @@ export default function renderMenu() {
             fontSize = Math.min(fontSize, 2);
             fontSize = Number(fontSize.toFixed(2));
 
-            document.querySelector(".asw-amount").textContent = `${(fontSize * 100).toFixed(0)}%`;
+            query(document, ".asw-amount").textContent = `${(fontSize * 100).toFixed(0)}%`;
 
             adjustFontSize(fontSize);
             userSettings.states.fontSize = fontSize;
@@ -104,14 +105,14 @@ export default function renderMenu() {
         });
     });
 
-    $menu.querySelectorAll(".asw-btn").forEach((el: HTMLElement) => {
+    $menu.querySelectorAll<HTMLElement>(".asw-btn").forEach((el) => {
         el.addEventListener("click", () => {
             const key = el.dataset.key;
             const isSelected = !el.classList.contains("asw-selected");
             
             // --- Contrast ---
             if (el.classList.contains("asw-filter")) {
-                $menu.querySelectorAll(".asw-filter").forEach((el: HTMLElement) =>
+                $menu.querySelectorAll(".asw-filter").forEach((el) =>
                     el.classList.remove("asw-selected")
                 );
 
@@ -128,7 +129,7 @@ export default function renderMenu() {
             }
             
             el.classList.toggle("asw-selected", isSelected);
-            userSettings.states[key] = isSelected;
+            if (key) userSettings.states[key] = isSelected;
             renderTools();
 
             saveUserSettings();

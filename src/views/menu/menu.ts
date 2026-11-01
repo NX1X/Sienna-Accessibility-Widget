@@ -2,7 +2,7 @@ import renderMenu from "./renderMenu";
 import toggleMenu from "./toggleMenu";
 import translateWidget from "./translateWidget";
 
-export let $menu;
+export let $menu: HTMLElement | undefined;
 
 export function openMenu() {
     if($menu) {

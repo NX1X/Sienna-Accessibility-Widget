@@ -1,5 +1,6 @@
 import template from "./readingGuide.html";
 import css from "./readingGuide.css";
+import query from "../utils/query";
 
 export default function readingGuide(enable=false) {
     let guide = document.querySelector('.asw-rg-container');
@@ -10,8 +11,8 @@ export default function readingGuide(enable=false) {
             guide.classList.add('asw-rg-container');
             guide.innerHTML = `<style>${css}</style>${template}`;
 
-            const rgTop: HTMLElement = guide.querySelector('.asw-rg-top');
-            const rgBottom: HTMLElement = guide.querySelector('.asw-rg-bottom');
+            const rgTop = query(guide, '.asw-rg-top');
+            const rgBottom = query(guide, '.asw-rg-bottom');
             const margin = 20;
 
             window.__asw__onScrollReadableGuide = (event) => {

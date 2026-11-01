@@ -1,5 +1,5 @@
 export default function disableAnimatedImages(enable = false) {
-    const gifImages = document.querySelectorAll('img[src$=".gif"]');
+    const gifImages = document.querySelectorAll<HTMLImageElement>('img[src$=".gif"]');
 
     if (gifImages.length) {
         const svgContent = `

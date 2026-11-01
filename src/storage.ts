@@ -1,6 +1,6 @@
 import { getCookie, setCookie } from "./utils/cookies";
 
-export function saveStorageData(key, value) {
+export function saveStorageData(key: string, value: unknown) {
     const jsonValue = JSON.stringify(value);
 
     try {
@@ -11,8 +11,8 @@ export function saveStorageData(key, value) {
     }
 }
 
-export function getStorageData(key) {
-    let data;
+export function getStorageData(key: string) {
+    let data: string | null;
 
     try {
         data = localStorage.getItem(key);
@@ -22,7 +22,8 @@ export function getStorageData(key) {
     }
 
     try {
-        return JSON.parse(data);
+        // String() keeps the old result: null parses as null, "" throws.
+        return JSON.parse(String(data));
     } catch (e) {
         console.error(e);
         return {};

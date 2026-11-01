@@ -4,7 +4,7 @@ import addStylesheet from "./addStylesheet";
 const browserPrefixes = ['-o-', '-ms-', '-moz-', '-webkit-', ''];
 const propertiesNeedPrefix = ["filter"];
 
-export function generateCSS(styles: object): string {
+export function generateCSS(styles?: Record<string, unknown>): string {
     let css = "";
 
     if(styles) {
@@ -21,7 +21,7 @@ export function generateCSS(styles: object): string {
 
 export interface IWrapCSSToSelectorArgs {
     selector: string,
-    childrenSelector: string[]
+    childrenSelector?: string[]
     css: string
 }
 

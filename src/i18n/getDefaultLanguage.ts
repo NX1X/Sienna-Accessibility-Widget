@@ -5,7 +5,7 @@ export function getDefaultLanguage() {
         getScriptDataAttribute("lang") ||
         document.documentElement?.lang ||
         navigator?.language ||
-        document.querySelector('meta[http-equiv="Content-Language"]')?.content
+        document.querySelector<HTMLMetaElement>('meta[http-equiv="Content-Language"]')?.content
 
     return language?.split(/[-_]/)?.[0]?.trim() || "en";
 }

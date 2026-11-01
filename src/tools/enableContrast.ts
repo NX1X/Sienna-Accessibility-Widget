@@ -2,8 +2,8 @@ import addStylesheet from "@/utils/addStylesheet";
 import { generateCSSFromConfig } from "@/utils/cssGenerator"
 import { FILTERS } from "@/enum/Filters";
 
-export default function enableContrast(contrast) {
-    const filter = FILTERS[contrast];
+export default function enableContrast(contrast?: string | false) {
+    const filter = contrast ? FILTERS[contrast] : undefined;
 
     if (!filter) {
         // Remove styles if no contrast is set

@@ -7,8 +7,8 @@ const ICON_SELECTOR_SET = new Set(ICON_SELECTOR);
 
 export default function adjustFontSize(multiply:number = 1) {
     document
-        .querySelectorAll(FONT_SIZE_SELECTOR)
-        .forEach((el: HTMLElement) => {
+        .querySelectorAll<HTMLElement>(FONT_SIZE_SELECTOR)
+        .forEach((el) => {
             // Skip elements that contain any class in ICON_SELECTOR_SET
             if ([...el.classList].some(cls => ICON_SELECTOR_SET.has(cls))) {
                 return;

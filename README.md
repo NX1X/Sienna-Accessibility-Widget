@@ -8,6 +8,45 @@
 
 Sienna: accessibility widget for websites. easy to install, just copy and paste the plugin. Fast performance with lightweight plugin (~30kb).
 
+## About this copy
+
+This repository is a copy of
+[bennyluk/Sienna-Accessibility-Widget](https://github.com/bennyluk/Sienna-Accessibility-Widget)
+under the MIT licence. The source is upstream 2.0.1. Changes are listed in
+[CHANGELOG.md](CHANGELOG.md), with the version scheme.
+
+Do not take code or files from npm `sienna-accessibility` 2.2.0 or later.
+Those releases have a proprietary licence.
+
+### Dyslexia font
+
+The widget loads the dyslexia font from a `fonts/` folder next to the
+widget script. It loads nothing from other hosts. Put these two files there:
+
+- `fonts/OpenDyslexic-Regular.woff2`
+- `fonts/OpenDyslexic-Regular.woff`
+
+Both come from <https://github.com/antijingoist/opendyslexic>, folder
+`compiled/`, under the SIL Open Font License 1.1. If the widget runs from
+another origin than the fonts, serve them with an
+`Access-Control-Allow-Origin` header for that origin.
+
+### Stored data
+
+The widget saves its settings in `localStorage` under the key
+`asw-user-settings`. Only if `localStorage` throws does it use a cookie with
+the same name, `path=/`, with no expiry date. That is a session cookie: the
+browser deletes it when the session ends.
+
+### Local checks
+
+```bash
+npm ci --ignore-scripts
+npm run lint
+npm run typecheck
+npm run build      # Writes dist/
+```
+
 ## 🎉 Getting Started
 [View Demo](https://accessibility-widget.pages.dev)
 
