@@ -258,7 +258,7 @@ export default function pageStructure(enable = false) {
     if (headings.length > 0) {
         const section = createSection();
         let lastLevel = 1;
-        let currentParent = section;
+        let currentParent: HTMLElement = section;
         const parentStack: HTMLElement[] = [section];
 
         headings.forEach(h => {
@@ -414,11 +414,9 @@ export default function pageStructure(enable = false) {
             
             closePageStructure();
 
-            // Hide main menu
-            const menuContainer = document.querySelector('.asw-menu')?.parentElement;
-            if (menuContainer) {
-                toggle(menuContainer as HTMLElement, false);
-            }
+            // Hide main menu. toggleMenu() takes no arguments: it flips the
+            // menu, which is open here.
+            toggle();
         };
 
         content.addEventListener('click', handler);

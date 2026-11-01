@@ -4,9 +4,6 @@ import highSaturationIcon from "../../icons/highSaturationIcon.svg"
 import lightContrastIcon from "../../icons/lightContrastIcon.svg"
 import darkContrastIcon from "../../icons/darkContrastIcon.svg"
 import highContrastIcon from "../../icons/highContrastIcon.svg"
-import protanopiaIcon from "../../icons/protanopiaIcon.svg"
-import deuteranopiaIcon from "../../icons/deuteranopiaIcon.svg"
-import tritanopiaIcon from "../../icons/tritanopiaIcon.svg"
 
 export default [
     {
@@ -39,6 +36,9 @@ export default [
         key: 'dark-contrast',
         icon: darkContrastIcon,
     },
+    // Upstream turned these filters off (see Filters.ts). To turn them on,
+    // import protanopiaIcon, deuteranopiaIcon and tritanopiaIcon from
+    // ../../icons/ again.
     /*
     {
         label: 'Protanopia',

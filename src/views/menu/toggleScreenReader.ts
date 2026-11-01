@@ -1,4 +1,3 @@
-import { userSettings } from "@/globals/userSettings";
 import { t } from "@/i18n/translate";
 import { speak, stopSpeaking } from "@/utils/speech";
 

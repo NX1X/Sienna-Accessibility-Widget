@@ -4,13 +4,14 @@ import visuallyImpairedIcon from "../icons/visuallyImpairedIcon.svg"
 import adhdFriendlyIcon from "../icons/adhdFriendlyIcon.svg"
 import cognitiveLearningIcon from "../icons/cognitiveLearningIcon.svg"
 import motorImpairedIcon from "../icons/motorImpairedIcon.svg"
+import { ISettingsStates } from "../types/ISettings"
 
 export interface IProfile {
     key: string;
     label: string;
     description: string;
     icon: string;
-    settings: { [key: string]: any };
+    settings: ISettingsStates;
 }
 
 export const PROFILES: IProfile[] = [
@@ -77,7 +78,7 @@ export const PROFILES: IProfile[] = [
         description: 'Optimizes the site for keyboard-only navigation.',
         icon: motorImpairedIcon,
         settings: {
-            'super-focus': true,      // Vital — makes Tab key visible
+            'super-focus': true,      // Vital: makes Tab key visible
             'highlight-links': true,  // Easier to spot clickable targets
             'big-cursor': true,
         }

@@ -12,8 +12,8 @@ export default function renderButtons(buttons: IButton[], btnClass?:string) {
     let _html = '';
     const settings = userSettings
 
-    for(var i = buttons.length; i--;) {
-        let x = buttons[i];
+    for(let i = buttons.length; i--;) {
+        const x = buttons[i];
         const isActive = btnClass === 'asw-filter' ? settings?.states?.contrast === x.key : !!settings?.states?.[x.key];
 
         _html += `

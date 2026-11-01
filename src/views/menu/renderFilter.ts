@@ -6,10 +6,7 @@ import { generateCSSFromConfig } from "../../utils/cssGenerator"
 import { FILTERS, SVG_FILTERS } from "../../enum/Filters";
 
 export default function renderFilter() {
-    let { states } = userSettings
-    let { contrast } = states;
-
-    console.log(contrast);
+    const { contrast } = userSettings.states;
 
     // Inject SVG filters if not present
     if (!document.getElementById('asw-filters-svg')) {
@@ -24,7 +21,7 @@ export default function renderFilter() {
 
     let css = "";
 
-    let filter = FILTERS[contrast];
+    const filter = contrast ? FILTERS[contrast] : undefined;
 
     if (filter) {
         css = generateCSSFromConfig({
@@ -32,8 +29,6 @@ export default function renderFilter() {
             selector: `html.aws-filter`
         })
     }
-
-    console.log("css", css)
 
     addStylesheet({
         css,

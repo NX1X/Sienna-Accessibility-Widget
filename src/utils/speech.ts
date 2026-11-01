@@ -6,7 +6,7 @@ export interface PrivateSpeechOptions {
     lang?: string;
     onStart?: () => void;
     onEnd?: () => void;
-    onError?: (error: any) => void;
+    onError?: (error: SpeechSynthesisErrorEvent) => void;
 }
 
 /**
@@ -14,7 +14,6 @@ export interface PrivateSpeechOptions {
  */
 export function speak(text: string, options: PrivateSpeechOptions = {}) {
     if (!('speechSynthesis' in window)) {
-        console.error('Sienna: SpeechSynthesis not supported.');
         return;
     }
 
