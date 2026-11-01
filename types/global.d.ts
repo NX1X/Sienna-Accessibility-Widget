@@ -2,7 +2,10 @@
 
 declare global {
   interface Window {
-    __asw__onScrollReadableGuide?: (event: Event) => void;
+    __asw__onScrollReadableGuide?: (event: MouseEvent) => void;
+    SiennaPlugin?: {
+      changeLanguage: (newLang?: string | null) => void;
+    };
   }
 }
 

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    name: Lint, build and audit
+    name: Lint, typecheck, build and audit
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -36,6 +36,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Build
         run: npm run build

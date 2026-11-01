@@ -1,6 +1,7 @@
 import { getStorageData, saveStorageData } from "@/storage";
+import { ISettingsStates, IUserSettings } from "@/types/ISettings";
 
-export const userSettings = {
+export const userSettings: IUserSettings = {
   lang: undefined,
   position: undefined,
   states: {}
@@ -8,7 +9,7 @@ export const userSettings = {
 
 export const STORAGE_KEY = "asw-user-settings";
 
-export function setUserStateSettings(state) {
+export function setUserStateSettings(state: ISettingsStates) {
     userSettings.states = {
         ...userSettings.states,
         ...state

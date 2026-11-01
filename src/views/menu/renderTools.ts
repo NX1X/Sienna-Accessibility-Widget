@@ -14,17 +14,18 @@ import adjustFontWeight from "@/tools/adjustFontWeight";
 
 export default function renderTools() {
     const states = userSettings?.states;
+    const isOn = (key: string): boolean => Boolean(states[key]);
 
-    highlightTitle(states['highlight-title']);
-    highlightLinks(states['highlight-links']);
+    highlightTitle(isOn('highlight-title'));
+    highlightLinks(isOn('highlight-links'));
 
-    adjustLetterSpacing(states['letter-spacing']);
-    adjustLineHeight(states['line-height']);
-    adjustFontWeight(states['font-weight']);
+    adjustLetterSpacing(isOn('letter-spacing'));
+    adjustLineHeight(isOn('line-height'));
+    adjustFontWeight(isOn('font-weight'));
 
-    readableFont(states['readable-font']);
+    readableFont(isOn('readable-font'));
 
-    readingGuide(states['readable-guide']);
-    stopAnimations(states['stop-animations']);
-    bigCursor(states['big-cursor']);
+    readingGuide(isOn('readable-guide'));
+    stopAnimations(isOn('stop-animations'));
+    bigCursor(isOn('big-cursor'));
 }

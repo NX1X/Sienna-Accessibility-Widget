@@ -14,9 +14,14 @@ export function getCookie(cname:string) {
     return "";
 }
 
+// Without exdays the cookie is a session cookie. Before, a missing exdays
+// wrote "expires=Invalid Date", which browsers ignore, so the result is the same.
 export function setCookie(cname:string, cvalue:string, exdays?:number) {
-    const d = new Date();
-    d.setTime(d.getTime() + (exdays*24*60*60*1000));
-    const expires = "expires="+ d.toUTCString();
-    document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    let expires = "";
+    if (exdays !== undefined) {
+        const d = new Date();
+        d.setTime(d.getTime() + (exdays*24*60*60*1000));
+        expires = ";expires=" + d.toUTCString();
+    }
+    document.cookie = cname + "=" + cvalue + expires + ";path=/";
 }

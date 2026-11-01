@@ -27,6 +27,10 @@
     height: 58px;
     display: flex;
     cursor: pointer;
+    padding: 0;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
     border: 3px solid white !important;
     outline: 5px solid #0048ff!important;
     text-decoration: none !important;

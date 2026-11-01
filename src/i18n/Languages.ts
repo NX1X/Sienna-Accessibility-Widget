@@ -60,11 +60,15 @@ export interface ILanguage {
   label: string;
 }
 
-export const LANGUAGE_DICTIONARY: Record<string, ILanguage> = {};
+export const LANGUAGE_DICTIONARY: Record<string, Record<string, string>> = {};
 
 export async function loadLanguages() {
-  for (const locale of locales) {
-    // @ts-expect-error -- tsconfig "module": "es6" does not allow dynamic import(); esbuild bundles it
-    LANGUAGE_DICTIONARY[locale] = (await import(`../locales/${locale}.json`)).default;
-  }
+  // The locales are in the bundle, so these imports do not hit the network.
+  const dictionaries = await Promise.all(
+    locales.map(async (locale) => (await import(`../locales/${locale}.json`)).default)
+  );
+
+  locales.forEach((locale, i) => {
+    LANGUAGE_DICTIONARY[locale] = dictionaries[i];
+  });
 }

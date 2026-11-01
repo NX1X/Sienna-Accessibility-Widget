@@ -11,9 +11,16 @@ import {
 } from "./globals/pluginConfig";
 import { changeLanguage } from "./i18n/changeLanguage";
 
+export interface ISiennaOptions {
+    lang?: string;
+    position?: string | null;
+    offset?: number[];
+    size?: string | null;
+}
+
 export default function sienna({
     options
-}) {
+}: { options: ISiennaOptions }) {
     const savedSettings = getSavedUserSettings();
 
     Object.assign(pluginConfig, options);
