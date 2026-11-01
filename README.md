@@ -52,6 +52,59 @@ npm run typecheck
 npm run build      # Writes dist/
 ```
 
+## Releases
+
+Each GitHub release of this repository has three files:
+
+| File | What it is |
+|---|---|
+| `sienna.js` | The widget, the minified UMD bundle (`dist/sienna-accessibility.umd.js`) |
+| `sienna.js.sha256` | The SHA-256 checksum of `sienna.js`, in `sha256sum` format |
+| `LICENSE` | The MIT licence text |
+
+`.github/workflows/release.yml` builds them when a tag `v*` is pushed. You
+can also start it by hand (Actions > Release > Run workflow) for a tag that
+exists. It runs lint, typecheck and build, then creates the release. It
+stops if the tag does not match the `package.json` version, if
+`CHANGELOG.md` has no section for the version, or if the release exists
+already. It never replaces published files.
+
+### Cutting a release
+
+1. Create a branch from `master`.
+2. Set the new version, for example:
+   `npm version 2.1.0-nx1x.2 --no-git-tag-version --ignore-scripts`.
+   This changes `package.json` and `package-lock.json`. Follow the version
+   scheme in `CHANGELOG.md`.
+3. In `CHANGELOG.md`, give the version its own section,
+   `## [2.1.0-nx1x.2] - YYYY-MM-DD`, with the changes.
+4. Open a pull request. Merge it when CI passes.
+5. Update your local `master`: `git switch master && git pull --ff-only`.
+6. Create the tag on that commit: `git tag -a v2.1.0-nx1x.2 -m "v2.1.0-nx1x.2"`.
+7. Push only the tag: `git push origin v2.1.0-nx1x.2`.
+8. Open Actions > Release and wait for the run to pass.
+
+If the run fails before the release exists, fix the cause, then start the
+workflow by hand for the same tag. If the tag itself is wrong, delete it
+(`git push origin :refs/tags/<tag>`) and tag again.
+
+### Verifying the file
+
+Download both files and check the checksum:
+
+```bash
+gh release download v2.1.0-nx1x.2 -R NX1X/Sienna-Accessibility-Widget -p 'sienna.js*'
+sha256sum -c sienna.js.sha256      # Prints "sienna.js: OK"
+```
+
+The first line of `sienna.js` names the version, for example
+`Sienna Accessibility Widget v2.1.0-nx1x.2`. It must match the tag.
+
+The versions have a `-nx1x.<n>` suffix, which semver reads as a
+pre-release. Tools such as Renovate may skip pre-release versions by
+default. A consumer that updates through Renovate may need
+`ignoreUnstable: false` for this dependency. This is not verified yet.
+
 ---
 
 ## 🚀 Live Demo

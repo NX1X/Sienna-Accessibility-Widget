@@ -18,7 +18,7 @@ The `-nx1x` suffix means a version from this repository is never the same
 string as an npm release of `sienna-accessibility`. All npm releases from
 2.2.0 on have a proprietary licence. Do not take code or files from them.
 
-## [2.1.0-nx1x.1] - Unreleased
+## [2.1.0-nx1x.1] - 2026-11-01
 
 The source is now upstream 2.1.0 (MIT), commit
 `8948ff67b66fb102eabd7650c860f24ef3294578`. That commit is the source of npm
