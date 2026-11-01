@@ -37,7 +37,22 @@ export const imageTooltipsConfig = {
 };
 
 let tooltipEl: HTMLDivElement | null = null;
-let activeListeners: Map<HTMLElement, { move: any, leave: any, enter: any }> = new Map();
+interface ITooltipListeners {
+    enter: () => void;
+    move: (e: MouseEvent) => void;
+    leave: () => void;
+}
+
+const activeListeners: Map<HTMLElement, ITooltipListeners> = new Map();
+
+function removeListeners() {
+    activeListeners.forEach((listeners, img) => {
+        img.removeEventListener('mouseenter', listeners.enter);
+        img.removeEventListener('mousemove', listeners.move);
+        img.removeEventListener('mouseleave', listeners.leave);
+    });
+    activeListeners.clear();
+}
 
 export default function imageTooltips(enable = false) {
     if (enable && isMobile()) {
@@ -57,6 +72,10 @@ export default function imageTooltips(enable = false) {
         ...imageTooltipsConfig,
         enable
     });
+
+    // renderTools() calls this again on every change. Drop the old
+    // listeners first, so no image gets them twice.
+    removeListeners();
 
     if (enable) {
         images.forEach(img => {
@@ -122,13 +141,6 @@ export default function imageTooltips(enable = false) {
             }
         });
     } else {
-        activeListeners.forEach((listeners, img) => {
-            img.removeEventListener('mouseenter', listeners.enter);
-            img.removeEventListener('mousemove', listeners.move);
-            img.removeEventListener('mouseleave', listeners.leave);
-        });
-        activeListeners.clear();
-
         if (tooltipEl) {
             tooltipEl.classList.remove('asw-visible');
         }

@@ -30,13 +30,27 @@ export const superFocusConfig = {
     `
 };
 
+// The active focus handlers. renderTools() calls superFocus() again on
+// every change, so the old handlers are removed first.
+let onFocusIn: ((event: FocusEvent) => void) | null = null;
+let onFocusOut: (() => void) | null = null;
+
+function removeHandlers() {
+    if (onFocusIn) document.removeEventListener('focusin', onFocusIn, true);
+    if (onFocusOut) document.removeEventListener('focusout', onFocusOut, true);
+    onFocusIn = null;
+    onFocusOut = null;
+}
+
 export default function superFocus(enable = false) {
-    let highlight = document.querySelector('.asw-super-focus-highlight') as HTMLElement;
+    let highlight = document.querySelector<HTMLElement>('.asw-super-focus-highlight');
 
     injectToolCSS({
         ...superFocusConfig,
         enable
     });
+
+    removeHandlers();
 
     if (enable) {
         if (!highlight) {
@@ -44,47 +58,38 @@ export default function superFocus(enable = false) {
             highlight.className = 'asw-super-focus-highlight';
             document.body.appendChild(highlight);
         }
+        const $highlight = highlight;
 
-        (window as any).__asw__onFocusInSuperFocus = (event: FocusEvent) => {
+        onFocusIn = (event: FocusEvent) => {
             const target = event.target as HTMLElement;
 
             // Ignore if focus is on the widget itself or hidden elements
             if (target.closest('.asw-widget') || target.closest('.asw-menu')) {
-                highlight.classList.remove('active');
+                $highlight.classList.remove('active');
                 return;
             }
 
             const rect = target.getBoundingClientRect();
-            
+
             // Add a bit of padding to the highlight
             const padding = 4;
-            
-            highlight.style.width = `${rect.width + (padding * 2)}px`;
-            highlight.style.height = `${rect.height + (padding * 2)}px`;
-            highlight.style.top = `${rect.top - padding}px`;
-            highlight.style.left = `${rect.left - padding}px`;
-            
-            highlight.classList.add('active');
+
+            $highlight.style.width = `${rect.width + (padding * 2)}px`;
+            $highlight.style.height = `${rect.height + (padding * 2)}px`;
+            $highlight.style.top = `${rect.top - padding}px`;
+            $highlight.style.left = `${rect.left - padding}px`;
+
+            $highlight.classList.add('active');
         };
 
-        (window as any).__asw__onFocusOutSuperFocus = () => {
-             // We can wait a tiny bit to see if focus moves to another valid element
-             // or just hide it until next focusin
-             highlight.classList.remove('active');
+        onFocusOut = () => {
+            // Hide the highlight until the next focusin
+            $highlight.classList.remove('active');
         };
 
-        document.addEventListener('focusin', (window as any).__asw__onFocusInSuperFocus, true);
-        document.addEventListener('focusout', (window as any).__asw__onFocusOutSuperFocus, true);
-    } else {
-        if (highlight) {
-            highlight.remove();
-        }
-
-        if ((window as any).__asw__onFocusInSuperFocus) {
-            document.removeEventListener('focusin', (window as any).__asw__onFocusInSuperFocus, true);
-            document.removeEventListener('focusout', (window as any).__asw__onFocusOutSuperFocus, true);
-            delete (window as any).__asw__onFocusInSuperFocus;
-            delete (window as any).__asw__onFocusOutSuperFocus;
-        }
+        document.addEventListener('focusin', onFocusIn, true);
+        document.addEventListener('focusout', onFocusOut, true);
+    } else if (highlight) {
+        highlight.remove();
     }
 }

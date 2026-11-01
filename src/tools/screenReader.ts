@@ -10,6 +10,17 @@ import {
 
 let lastHighlightedElement: HTMLElement | null = null;
 
+// The click handler of the active screen reader. renderTools() calls
+// screenReader() again on every change, so the old handler is removed first.
+let onClickScreenReader: ((event: MouseEvent) => void) | null = null;
+
+function removeClickHandler() {
+  if (onClickScreenReader) {
+    document.removeEventListener('click', onClickScreenReader, true);
+    onClickScreenReader = null;
+  }
+}
+
 function resetHighlight(element: HTMLElement | null) {
   if (element) {
     element.classList.remove('asw-reading');
@@ -78,8 +89,10 @@ export default function screenReader(enable = false) {
     enable
   });
 
+  removeClickHandler();
+
   if (enable) {
-    (window as any).__asw__onClickScreenReader = (event: MouseEvent) => {
+    onClickScreenReader = (event: MouseEvent) => {
       let clickedElement = event.target as HTMLElement;
 
       // Don't read if clicking on the widget itself or any of its children
@@ -94,7 +107,7 @@ export default function screenReader(enable = false) {
         const originalPointerEvents = clickedElement.style.pointerEvents;
         clickedElement.style.pointerEvents = 'none';
         
-        const elementUnderneath = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement;
+        const elementUnderneath = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement | null;
         clickedElement.style.pointerEvents = originalPointerEvents;
 
         // If something more specific is underneath and it's not a parent/ancestor of the clicked element
@@ -114,16 +127,9 @@ export default function screenReader(enable = false) {
       }
     };
 
-    document.addEventListener('click', (window as any).__asw__onClickScreenReader, true);
+    document.addEventListener('click', onClickScreenReader, true);
   } else {
     stopSpeaking();
-
-    // Only speak the disabled message if it was actually enabled before (optional, but cleaner)
-    if ((window as any).__asw__onClickScreenReader) {
-      document.removeEventListener('click', (window as any).__asw__onClickScreenReader, true);
-      delete (window as any).__asw__onClickScreenReader;
-    }
-
     resetHighlight(lastHighlightedElement);
   }
 }

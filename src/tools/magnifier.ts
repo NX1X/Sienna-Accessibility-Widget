@@ -45,49 +45,68 @@ export const magnifierConfig = {
 
 import isMobile from "../utils/isMobile";
 
+// The active handlers. renderTools() calls magnifier() again on every
+// change, so the old handlers are removed first.
+let onMouseMove: ((e: MouseEvent) => void) | null = null;
+let onMouseLeave: (() => void) | null = null;
+let onSync: (() => void) | null = null;
+
+function removeHandlers() {
+    if (onMouseMove) document.removeEventListener('mousemove', onMouseMove);
+    if (onMouseLeave) document.removeEventListener('mouseleave', onMouseLeave);
+    if (onSync) {
+        window.removeEventListener('scroll', onSync);
+        window.removeEventListener('resize', onSync);
+    }
+    onMouseMove = null;
+    onMouseLeave = null;
+    onSync = null;
+}
+
 export default function magnifier(enable = false) {
     if (enable && isMobile()) {
         enable = false;
     }
 
-    let lens = document.querySelector('.asw-magnifier-lens') as HTMLElement;
+    let lens = document.querySelector<HTMLElement>('.asw-magnifier-lens');
     let mirror: HTMLElement | null = null;
-    let mirrorContent: HTMLElement | null = null;
 
     injectToolCSS({
         ...magnifierConfig,
         enable
     });
 
+    removeHandlers();
+
     if (enable) {
         if (!lens) {
             lens = document.createElement('div');
             lens.className = 'asw-magnifier-lens';
-            
+
             mirror = document.createElement('div');
             mirror.className = 'asw-magnifier-mirror';
-            
+
             lens.appendChild(mirror);
             document.body.appendChild(lens);
         } else {
-            mirror = lens.querySelector('.asw-magnifier-mirror');
+            mirror = lens.querySelector<HTMLElement>('.asw-magnifier-mirror');
         }
+        const $lens = lens;
 
         // To create a true mirror, we clone the body's content (excluding the widget)
         const updateMirror = () => {
             if (!mirror) return;
             mirror.innerHTML = '';
-            
+
             // Clone everything except the widget and menu to avoid hall-of-mirrors effect
             const content = document.body.cloneNode(true) as HTMLElement;
             const widgetToRemove = content.querySelector('.asw-widget, .asw-menu, .asw-magnifier-lens');
             if (widgetToRemove) widgetToRemove.remove();
-            
+
             // Remove other transient accessibility elements if they exist
             content.querySelectorAll('.asw-super-focus-highlight, .asw-reading-guide').forEach(el => el.remove());
 
             mirror.appendChild(content);
-            mirrorContent = content;
         };
 
         const zoom = 2; // Zoom level
@@ -95,14 +114,14 @@ export default function magnifier(enable = false) {
         // Initialize content
         updateMirror();
 
-        (window as any).__asw__onMouseMoveMagnifier = (e: MouseEvent) => {
+        onMouseMove = (e: MouseEvent) => {
             const x = e.clientX;
             const y = e.clientY;
 
             // Move the lens
-            lens.style.left = `${x - 125}px`;
-            lens.style.top = `${y - 125}px`;
-            lens.classList.add('active');
+            $lens.style.left = `${x - 125}px`;
+            $lens.style.top = `${y - 125}px`;
+            $lens.classList.add('active');
 
             if (mirror) {
                 // The math: Move the mirror in the opposite direction, scaled
@@ -115,34 +134,18 @@ export default function magnifier(enable = false) {
             }
         };
 
-        (window as any).__asw__onMouseLeaveMagnifier = () => {
-            lens.classList.remove('active');
+        onMouseLeave = () => {
+            $lens.classList.remove('active');
         };
 
         // Also update mirror on scroll or resize to keep it in sync
-        (window as any).__asw__onSyncMagnifier = () => {
-             updateMirror();
-        };
+        onSync = updateMirror;
 
-        document.addEventListener('mousemove', (window as any).__asw__onMouseMoveMagnifier);
-        document.addEventListener('mouseleave', (window as any).__asw__onMouseLeaveMagnifier);
-        window.addEventListener('scroll', (window as any).__asw__onSyncMagnifier);
-        window.addEventListener('resize', (window as any).__asw__onSyncMagnifier);
-        
-    } else {
-        if (lens) {
-            lens.remove();
-        }
-
-        if ((window as any).__asw__onMouseMoveMagnifier) {
-            document.removeEventListener('mousemove', (window as any).__asw__onMouseMoveMagnifier);
-            document.removeEventListener('mouseleave', (window as any).__asw__onMouseLeaveMagnifier);
-            window.removeEventListener('scroll', (window as any).__asw__onSyncMagnifier);
-            window.removeEventListener('resize', (window as any).__asw__onSyncMagnifier);
-            
-            delete (window as any).__asw__onMouseMoveMagnifier;
-            delete (window as any).__asw__onMouseLeaveMagnifier;
-            delete (window as any).__asw__onSyncMagnifier;
-        }
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseleave', onMouseLeave);
+        window.addEventListener('scroll', onSync);
+        window.addEventListener('resize', onSync);
+    } else if (lens) {
+        lens.remove();
     }
 }
