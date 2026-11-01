@@ -64,6 +64,11 @@ The source is now upstream 2.1.0 (MIT), commit
   and read aloud. Image Tooltips added its listeners to each image again.
   Each tool now keeps one set of listeners.
 - The selected profile lost its highlight after a page reload.
+- The Reset and Close icons in the menu header and the font size `+` and
+  `-` controls were `<div>` elements. Enter and Space did nothing, and the
+  header Reset icon could not get keyboard focus. They are now
+  `<button>` elements. The `+` and `-` controls lost `aria-pressed`,
+  because they are not toggles.
 - `aria-pressed` kept the value of the first render. It now follows the
   button state, and Reset sets it to `false`.
 - Page Structure put heading text, link text and `aria-label` values from

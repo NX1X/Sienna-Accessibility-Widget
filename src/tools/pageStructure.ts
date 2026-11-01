@@ -262,7 +262,7 @@ export default function pageStructure(enable = false) {
         const parentStack: HTMLElement[] = [section];
 
         headings.forEach(h => {
-            const level = parseInt(h.nodeName.substring(1)) || 1;
+            const level = Number.parseInt(h.nodeName.substring(1), 10) || 1;
 
             if (level > lastLevel) {
                 const wrapper = document.createElement('div');

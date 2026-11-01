@@ -70,6 +70,10 @@
     justify-content: center;
 }
 
+.asw-menu-header button {
+    border: none;
+}
+
 .asw-menu-reset:hover,
 .asw-menu-close:hover {
     opacity: 0.8;
@@ -280,7 +284,7 @@
     font-size: 15px !important;
 }
 
-.asw-adjust-font div[role="button"] {
+.asw-adjust-font button {
     background: #eff1f5 !important;
     border-radius: 50%;
     width: 36px;
