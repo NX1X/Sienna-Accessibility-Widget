@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     name: Check and build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -138,7 +138,7 @@ jobs:
   release:
     name: Publish the GitHub release
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write # gh release create: create the release and upload its files
