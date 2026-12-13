@@ -35,6 +35,13 @@ string as an npm release of `sienna-accessibility`. All npm releases from
   neither. Lint, typecheck and build pass, and `npm audit` reports 0
   findings.
 
+### Changed
+
+- eslint 10.13.0 to 10.16.0 and typescript-eslint 8.72.1 to 8.74.0. These
+  are the newest releases that are at least 14 days old. The lock file
+  also moves `@eslint/config-array` to 0.23.7 and `semver` to 7.8.6. The
+  built `sienna.js` is byte for byte the same as before.
+
 ## [2.1.0-nx1x.2] - 2026-11-01
 
 Fixes from the security review of 2026-11-01 (L19 to L22).
