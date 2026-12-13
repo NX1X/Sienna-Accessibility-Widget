@@ -20,6 +20,21 @@ string as an npm release of `sienna-accessibility`. All npm releases from
 
 ## [Unreleased]
 
+### Security
+
+- `minimatch` override 11.0.1 to 11.0.10. It fixes GHSA-cf2h-pxjq-68xw
+  (high, fixed in 11.0.7), GHSA-c859-jr93-m5j4 (medium, fixed in 11.0.8)
+  and GHSA-3924-r96c-gp9w (low, fixed in 11.0.10). 11.0.10 was published
+  on 2026-11-30, 13 days before this change. It skips the 14-day cooldown
+  because it is a security fix. It pulls in
+  `@isaacs/nonrecursive-glob-match` 1.1.0 (from 1.0.3).
+- `cross-spawn` 7.0.6 to 7.1.2 in the lock file. It fixes
+  GHSA-m6qr-m48x-3xhh (high), GHSA-ghv9-86vm-4v8m and GHSA-w3gc-668g-rf8f.
+  All three affect Windows only. 7.1.2 is the newest 7.x release.
+- Both are development tools only. The released `sienna.js` contains
+  neither. Lint, typecheck and build pass, and `npm audit` reports 0
+  findings.
+
 ## [2.1.0-nx1x.2] - 2026-11-01
 
 Fixes from the security review of 2026-11-01 (L19 to L22).
