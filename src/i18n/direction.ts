@@ -1,6 +1,6 @@
 // Languages that are written from right to left. Kurdish (ku) is not here:
 // its locale uses the Latin script.
-const RTL_LANGUAGES = new Set(["ar", "fa", "he", "ur"]);
+const RTL_LANGUAGES = new Set(["fa", "he", "ur"]);
 
 export function getDirection(lang?: string): "rtl" | "ltr" {
     return RTL_LANGUAGES.has(lang ?? "en") ? "rtl" : "ltr";

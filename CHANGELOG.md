@@ -22,6 +22,22 @@ license. Do not take code or files from them.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-31
+
+### Changed
+
+- The default branch is now `main`.
+- The language list of the menu changed. A visitor with a saved language that is
+  not in the list gets the language of the page, or English.
+- eslint 10.16.0 to 10.17.0 and typescript-eslint 8.74.0 to 8.76.0. These are the
+  newest releases that are at least 14 days old.
+- The views badge in the README uses hits.dwyl.com.
+
+### Fixed
+
+- The HTML minifier of the build also accepts `--!>` as the end of a comment, as
+  browsers do (CodeQL `js/bad-tag-filter`). The templates have no such comment.
+
 ## [3.0.0] - 2026-12-31
 
 The first release with the fork's own version number. It has no breaking changes
@@ -43,8 +59,8 @@ The first release under Apache-2.0.
 
 ### Added
 
-- Right-to-left menu and Page Structure panel for Hebrew, Arabic, Persian and
-  Urdu. Before, the menu was right-to-left only if the page itself was.
+- Right-to-left menu and Page Structure panel for Hebrew. Before, the menu was
+  right-to-left only if the page itself was.
 - Hebrew text for the language selector, the screen reader messages and the
   message about image tooltips on mobile devices.
 - The old language code `iw` now selects Hebrew.

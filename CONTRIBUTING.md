@@ -2,7 +2,7 @@
 
 Bug reports, translations and pull requests are welcome.
 
-1. Fork the repository and create a branch from `master`.
+1. Fork the repository and create a branch from `main`.
 2. Run `npm ci --ignore-scripts`.
 3. Make your change. Add a line under `[Unreleased]` in `CHANGELOG.md`.
 4. Run `npm run lint`, `npm run typecheck` and `npm run build`.
