@@ -132,24 +132,29 @@ Report vulnerabilities as [SECURITY.md](SECURITY.md) describes.
 To check a download:
 
 ```bash
-gh release download v2.1.0-nx1x.3 -R NX1X/Sienna-Accessibility-Widget
+gh release download v3.0.0 -R NX1X/Sienna-Accessibility-Widget
 sha256sum -c -- *.sha256
 ```
 
-Versions have the form `2.1.0-nx1x.<n>`. Semver reads the suffix as a
-pre-release, so tools such as Renovate may skip these versions by default.
-[CHANGELOG.md](CHANGELOG.md) explains the scheme.
+Versions follow [Semantic Versioning](https://semver.org/) from 3.0.0.
+[CHANGELOG.md](CHANGELOG.md) explains the scheme and the older version names.
+
+Releases from 3.0.0 have a build provenance attestation. To check it:
+
+```bash
+gh attestation verify sienna.js -R NX1X/Sienna-Accessibility-Widget
+```
 
 ### Cutting a release
 
 1. Create a branch from `master`.
 2. Set the version:
-   `npm version 2.1.0-nx1x.<n> --no-git-tag-version --ignore-scripts`.
+   `npm version <version> --no-git-tag-version --ignore-scripts`.
 3. In `CHANGELOG.md`, give the version its own section with the changes.
 4. Open a pull request. Merge it when CI passes.
 5. Update your local `master`: `git switch master && git pull --ff-only`.
-6. Tag that commit: `git tag -a v2.1.0-nx1x.<n> -m "v2.1.0-nx1x.<n>"`.
-7. Push only the tag: `git push origin v2.1.0-nx1x.<n>`.
+6. Tag that commit: `git tag -a v<version> -m "v<version>"`.
+7. Push only the tag: `git push origin v<version>`.
 8. Open Actions > Release and wait for the run to pass.
 
 If the run fails before the release exists, fix the cause and start the workflow

@@ -1,6 +1,6 @@
 {
   "name": "sienna-accessibility",
-  "version": "2.1.0-nx1x.3",
+  "version": "3.0.0",
   "private": true,
   "description": "Self-hosted accessibility widget for websites, an open source fork of Sienna 2.1.0",
   "main": "dist/sienna-accessibility.cjs.js",
