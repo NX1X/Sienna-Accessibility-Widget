@@ -33,8 +33,9 @@ fork. See [License](#license).
 - **Navigation:** screen reader (browser speech), page structure, reading guide,
   super focus and big cursor.
 - **Media:** stop animations, hide images and image tooltips.
-- **Languages:** 53 languages. Hebrew, Arabic, Persian and Urdu use a
-  right-to-left menu.
+- **Languages:** English and Hebrew, with a right-to-left menu for Hebrew. The
+  other translations in the menu come from the original project. This fork does
+  not check them.
 
 ## Install
 

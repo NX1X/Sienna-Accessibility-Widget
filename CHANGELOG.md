@@ -43,8 +43,8 @@ The first release under Apache-2.0.
 
 ### Added
 
-- Right-to-left menu and Page Structure panel for Hebrew, Arabic, Persian and
-  Urdu. Before, the menu was right-to-left only if the page itself was.
+- Right-to-left menu and Page Structure panel for Hebrew. Before, the menu was
+  right-to-left only if the page itself was.
 - Hebrew text for the language selector, the screen reader messages and the
   message about image tooltips on mobile devices.
 - The old language code `iw` now selects Hebrew.
