@@ -2,8 +2,12 @@
 // public at once and cannot be replaced, so this stops on any file that is not
 // on the list, and on content that should never be in the package.
 //
-// Usage: node scripts/check-package.js <package.tgz>
-const { execFileSync } = require('child_process');
+// Unpack the package file into npm-contents/ first, as ci.yml does. Then run:
+// npm run check-package
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..', 'npm-contents', 'package');
 
 const EXPECTED = [
   'LICENSE',
@@ -25,21 +29,15 @@ const FORBIDDEN_TEXT = [
   ['a path of a home folder', /\/(?:home|Users)\/[\w.-]+\/|[A-Z]:\\Users\\/],
 ];
 
-const tarball = process.argv[2];
-if (!tarball) {
-  console.error('Usage: node scripts/check-package.js <package.tgz>');
-  process.exit(2);
-}
-
-const tar = (...args) =>
-  execFileSync('tar', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const read = (file) => tar('-xzOf', tarball, `package/${file}`);
+const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 const errors = [];
-const files = tar('-tzf', tarball)
-  .split('\n')
-  .filter(Boolean)
-  .map((file) => file.replace(/^package\//, ''));
+const files = fs
+  .readdirSync(ROOT, { recursive: true, withFileTypes: true })
+  .filter((entry) => !entry.isDirectory())
+  .map((entry) => path.relative(ROOT, path.join(entry.parentPath, entry.name)))
+  .map((file) => file.split(path.sep).join('/'))
+  .sort((a, b) => a.localeCompare(b));
 
 for (const file of files) {
   if (!EXPECTED.includes(file)) {
@@ -80,4 +78,4 @@ if (errors.length > 0) {
   console.error(errors.map((error) => `ERROR: ${error}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${files.length} files, all expected\n  ${files.sort().join('\n  ')}`);
+console.log(`OK: ${files.length} files, all expected\n  ${files.join('\n  ')}`);

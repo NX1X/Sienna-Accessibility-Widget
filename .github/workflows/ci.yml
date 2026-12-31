@@ -52,8 +52,8 @@ jobs:
         run: |
           mkdir npm-package npm-contents
           npm pack --ignore-scripts --pack-destination npm-package
-          npm run check-package -- npm-package/*.tgz
           tar -xzf npm-package/*.tgz -C npm-contents
+          npm run check-package
 
       - name: Scan the npm package for secrets
         run: >-
