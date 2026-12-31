@@ -90,6 +90,16 @@
       ],
       "dependencyDashboardApproval": true,
       "automerge": false
+    },
+    {
+      "description": "typescript-eslint supports TypeScript below 6.1.0 only. Remove this rule when it supports TypeScript 7.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.1.0"
     }
   ]
 }

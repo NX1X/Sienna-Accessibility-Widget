@@ -6,7 +6,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/NX1X/Sienna-Accessibility-Widget?style=flat&logo=github&label=stars)](https://github.com/NX1X/Sienna-Accessibility-Widget/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/NX1X/Sienna-Accessibility-Widget/total?label=downloads)](https://github.com/NX1X/Sienna-Accessibility-Widget/releases)
-[![Views](https://hits.sh/github.com/NX1X/Sienna-Accessibility-Widget.svg?label=views)](https://hits.sh/github.com/NX1X/Sienna-Accessibility-Widget/)
+[![Views](https://img.shields.io/endpoint?url=https%3A%2F%2Fhits.dwyl.com%2FNX1X%2FSienna-Accessibility-Widget.json%3Fcolor%3Dblue&label=views)](https://hits.dwyl.com/NX1X/Sienna-Accessibility-Widget)
 
 ![Sienna banner](banner.png)
 
@@ -148,12 +148,12 @@ gh attestation verify sienna.js -R NX1X/Sienna-Accessibility-Widget
 
 ### Cutting a release
 
-1. Create a branch from `master`.
+1. Create a branch from `main`.
 2. Set the version:
    `npm version <version> --no-git-tag-version --ignore-scripts`.
 3. In `CHANGELOG.md`, give the version its own section with the changes.
 4. Open a pull request. Merge it when CI passes.
-5. Update your local `master`: `git switch master && git pull --ff-only`.
+5. Update your local `main`: `git switch main && git pull --ff-only`.
 6. Tag that commit: `git tag -a v<version> -m "v<version>"`.
 7. Push only the tag: `git push origin v<version>`.
 8. Open Actions > Release and wait for the run to pass.

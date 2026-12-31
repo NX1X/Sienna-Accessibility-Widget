@@ -22,6 +22,22 @@ license. Do not take code or files from them.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-31
+
+### Changed
+
+- The default branch is now `main`.
+- The language list of the menu changed. A visitor with a saved language that is
+  not in the list gets the language of the page, or English.
+- eslint 10.16.0 to 10.17.0 and typescript-eslint 8.74.0 to 8.76.0. These are the
+  newest releases that are at least 14 days old.
+- The views badge in the README uses hits.dwyl.com.
+
+### Fixed
+
+- The HTML minifier of the build also accepts `--!>` as the end of a comment, as
+  browsers do (CodeQL `js/bad-tag-filter`). The templates have no such comment.
+
 ## [3.0.0] - 2026-12-31
 
 The first release with the fork's own version number. It has no breaking changes

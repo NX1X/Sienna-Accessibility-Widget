@@ -1,6 +1,5 @@
 export const LANGUAGES: ILanguage[] = [
   { code: "am", label: "አማርኛ (Amharic)" },
-  { code: "ar", label: "العربية (Arabic)" },
   { code: "bg", label: "български (Bulgarian)" },
   { code: "bn", label: "বাংলা (Bengali)" },
   { code: "ca", label: "Català (Catalan)" },
