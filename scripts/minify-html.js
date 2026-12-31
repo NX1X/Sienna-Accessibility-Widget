@@ -25,7 +25,12 @@ const TRIMMED_ATTRS = Object.fromEntries(Object.entries({
 const EMPTY_REMOVABLE_ATTR = /^(?:class|id|style|title|lang|dir|on(?:focus|blur|change|click|dblclick|mouse(?:down|up|over|move|out)|key(?:press|down|up)))$/;
 const UNSUPPORTED_TAGS = tagSet('pre,textarea,script,style');
 
-const TOKEN_RE = /<!--([\s\S]*?)--!?>|<(\/?)([a-zA-Z][\w:-]*)((?:\s+[^\s"'=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*(\/?)>/g;
+// A comment or a tag. The parts have names, so the pattern is easier to read.
+const COMMENT = String.raw`<!--([\s\S]*?)--!?>`;
+const ATTR_VALUE = String.raw`"[^"]*"|'[^']*'|[^\s"'=<>` + '`]+';
+const ATTR = String.raw`\s+[^\s"'=/>]+(?:\s*=\s*(?:${ATTR_VALUE}))?`;
+const TAG = String.raw`<(\/?)([a-zA-Z][\w:-]*)((?:${ATTR})*)\s*(\/?)>`;
+const TOKEN_RE = new RegExp(`${COMMENT}|${TAG}`, 'g');
 const ATTR_RE = /([^\s"'=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 
 const trim = (str) => str.replace(new RegExp(`^${ws}+`), '').replace(new RegExp(`${ws}+$`), '');

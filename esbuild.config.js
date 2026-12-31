@@ -9,8 +9,9 @@ const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf8'));
 const mitLicense = fs.readFileSync('./LICENSE-MIT', 'utf8')
   .trim()
   .replace(/[\u201c\u201d]/g, '"')
-  .replace(/\r?\n/g, '\n * ')
-  .replace(/ +$/gm, '');
+  .split(/\r?\n/)
+  .map((line) => ` * ${line}`.trimEnd())
+  .join('\n');
 const isWatch = process.argv.includes('--watch');
 const isMinify = process.argv.includes('--minify');
 
@@ -61,7 +62,7 @@ const baseConfig = {
  * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Original work, MIT License:
- * ${mitLicense}
+${mitLicense}
  */`
   }
 };
