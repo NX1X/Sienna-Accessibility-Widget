@@ -5,20 +5,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Version scheme
 
-Versions have the form `<upstream base>-nx1x.<n>`:
+From 3.0.0, this fork has its own versions, by
+[Semantic Versioning](https://semver.org/):
 
-- `<upstream base>` is the upstream MIT release that the source is based on.
-  Today it is `2.1.0`. It can never be higher than `2.1.0`, the last upstream
-  release under the MIT licence.
-- `nx1x.<n>` counts the releases of this copy on that base, from 1.
+- **Major:** a change that can break a website that uses the widget.
+- **Minor:** a new feature.
+- **Patch:** a fix.
 
-Examples: `2.1.0-nx1x.1`, then `2.1.0-nx1x.2`.
+Earlier releases had the form `2.1.0-nx1x.<n>`. There, `2.1.0` was the version of
+the original Sienna, and `<n>` counted the releases of this fork.
 
-The `-nx1x` suffix means a version from this repository is never the same
-string as an npm release of `sienna-accessibility`. All npm releases from
-2.2.0 on have a proprietary licence. Do not take code or files from them.
+The code is still based on Sienna 2.1.0, the last release of the original author
+under the MIT license. The versions of this fork have no relation to the npm
+package `sienna-accessibility`. All npm releases from 2.2.0 on have a proprietary
+license. Do not take code or files from them.
 
 ## [Unreleased]
+
+## [3.0.0] - 2026-12-31
+
+The first release with the fork's own version number. It has no breaking changes
+from 2.1.0-nx1x.3.
+
+### Changed
+
+- New version scheme. Semver reads `2.1.0-nx1x.<n>` as a pre-release, so update
+  tools could skip those versions.
 
 ### Fixed
 
@@ -27,7 +39,7 @@ string as an npm release of `sienna-accessibility`. All npm releases from
 
 ## [2.1.0-nx1x.3] - 2026-12-31
 
-First public release.
+The first release under Apache-2.0.
 
 ### Added
 
