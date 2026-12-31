@@ -34,7 +34,7 @@ function renderProfiles() {
             <button class="asw-profile-btn ${isActive ? 'asw-selected' : ''}" 
                  data-key="${profile.key}" 
                  type="button"
-                 aria-label="${t(profile.label)}"
+                 aria-label="${profile.label}"
                  aria-pressed="${isActive}">
                 <div class="asw-profile-icon">
                     ${profile.icon}
