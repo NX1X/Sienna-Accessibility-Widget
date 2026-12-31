@@ -31,4 +31,11 @@ export default function translateWidget(): void {
             el.setAttribute("aria-label", label);
         }
     });
+
+    // Elements with a label but no title, such as the profile buttons. The
+    // label has its own key, because data-translate can hold the key of a text.
+    $widget.querySelectorAll<HTMLElement>("[aria-label]:not([title])").forEach((el) => {
+        el.dataset.translateLabel ??= el.getAttribute("aria-label") || "";
+        el.setAttribute("aria-label", t(el.dataset.translateLabel));
+    });
 }

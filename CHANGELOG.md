@@ -20,6 +20,11 @@ string as an npm release of `sienna-accessibility`. All npm releases from
 
 ## [Unreleased]
 
+### Fixed
+
+- The `aria-label` of the profile buttons now follows a language change while the
+  menu is open. Before, it kept the language of the first render.
+
 ## [2.1.0-nx1x.3] - 2026-12-31
 
 First public release.
