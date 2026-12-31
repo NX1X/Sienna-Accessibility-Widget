@@ -39,6 +39,8 @@ fork. See [License](#license).
 
 ## Install
 
+### From a release
+
 1. Download `sienna-accessibility-<version>.zip` from the
    [latest release](https://github.com/NX1X/Sienna-Accessibility-Widget/releases/latest).
 2. Unzip it into a public folder of your website, for example `/vendor/sienna/`.
@@ -48,6 +50,27 @@ fork. See [License](#license).
    ```html
    <script src="/vendor/sienna/sienna.js" defer></script>
    ```
+
+### From npm
+
+The package `@nx1x/sienna-accessibility-widget` has the same files as the zip.
+
+1. Install it with the exact version:
+
+   ```bash
+   npm install --save-exact @nx1x/sienna-accessibility-widget
+   ```
+
+2. Copy `sienna.js` and the `fonts/` folder from
+   `node_modules/@nx1x/sienna-accessibility-widget/dist/` to a public folder of
+   your website. Do this in your build, so an update also reaches the website.
+3. Add the script tag from the section above.
+
+`import "@nx1x/sienna-accessibility-widget"` also starts the widget, but only in a
+browser. Put the `data-asw-*` options on the `<html>` element in that case. The
+widget then does not know its own URL, so the dyslexia font does not load.
+
+### Not the original npm package
 
 Do not use the npm package `sienna-accessibility` or its jsDelivr URL in place of
 these files. They serve the original author's later releases, which have a
@@ -126,6 +149,7 @@ Report vulnerabilities as [SECURITY.md](SECURITY.md) describes.
 | File | What it is |
 |---|---|
 | `sienna-accessibility-<version>.zip` | Everything a website needs: the widget, the fonts and the licenses |
+| `nx1x-sienna-accessibility-widget-<version>.tgz` | The npm package, the same file that goes to npm |
 | `sienna.js` | The widget only, the minified UMD bundle |
 | `*.sha256` | SHA-256 checksums, in `sha256sum` format |
 | `LICENSE`, `LICENSE-MIT`, `NOTICE` | The license texts and notices |
@@ -157,6 +181,11 @@ gh attestation verify sienna.js -R NX1X/Sienna-Accessibility-Widget
 6. Tag that commit: `git tag -a v<version> -m "v<version>"`.
 7. Push only the tag: `git push origin v<version>`.
 8. Open Actions > Release and wait for the run to pass.
+9. On npmjs.com, open Staged Packages. Check the version and approve it with 2FA.
+   This step applies only if the repository variable `NPM_PUBLISH` is `true`.
+
+The npm package may hold only the files that `scripts/check-package.js` lists. CI
+and the release stop on any other file, and gitleaks scans the packed content.
 
 If the run fails before the release exists, fix the cause and start the workflow
 by hand for the same tag. Tags and published releases cannot change. If a tag is

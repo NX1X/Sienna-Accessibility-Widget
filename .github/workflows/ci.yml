@@ -17,6 +17,9 @@ jobs:
     name: Lint, typecheck, build and audit
     runs-on: ubuntu-26.04
     timeout-minutes: 10
+    env:
+      # renovate: datasource=docker
+      GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,6 +45,21 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # A published npm version is public at once and cannot be replaced. So the
+      # package may only hold the files listed in scripts/check-package.js.
+      - name: Pack and check the npm package
+        run: |
+          mkdir npm-package npm-contents
+          npm pack --ignore-scripts --pack-destination npm-package
+          npm run check-package -- npm-package/*.tgz
+          tar -xzf npm-package/*.tgz -C npm-contents
+
+      - name: Scan the npm package for secrets
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          -v "$GITHUB_WORKSPACE/npm-contents:/package:ro" "$GITLEAKS_IMAGE"
+          dir /package --redact --no-banner --verbose
 
       - name: Audit dependencies
         run: npm audit --audit-level=high
