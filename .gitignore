@@ -3,6 +3,9 @@ node_modules/
 
 # Ignore compiled output
 dist/
+npm-package/
+npm-contents/
+*.tgz
 /.env
 .DS_Store
 

@@ -1,17 +1,32 @@
 {
-  "name": "sienna-accessibility",
-  "version": "3.1.0",
-  "private": true,
+  "name": "@nx1x/sienna-accessibility-widget",
+  "version": "3.2.0",
   "description": "Self-hosted accessibility widget for websites, an open source fork of Sienna 2.1.0",
-  "main": "dist/sienna-accessibility.cjs.js",
-  "module": "dist/sienna-accessibility.esm.js",
-  "unpkg": "dist/sienna-accessibility.umd.js",
-  "files": [
-    "dist"
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "widget",
+    "rtl",
+    "hebrew"
   ],
+  "main": "dist/sienna.js",
+  "unpkg": "dist/sienna.js",
+  "files": [
+    "dist/sienna.js",
+    "dist/fonts/OpenDyslexic-OFL.txt",
+    "dist/fonts/OpenDyslexic-Regular.woff",
+    "dist/fonts/OpenDyslexic-Regular.woff2",
+    "LICENSE-MIT",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "watch": "node esbuild.config.js --watch",
     "build": "node esbuild.config.js --minify",
+    "check-package": "node scripts/check-package.js",
     "lint": "eslint src --ext .ts,.js",
     "typecheck": "tsc -p ."
   },

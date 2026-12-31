@@ -22,6 +22,21 @@ license. Do not take code or files from them.
 
 ## [Unreleased]
 
+## [3.2.0] - 2027-01-01
+
+### Added
+
+- The npm package `@nx1x/sienna-accessibility-widget`, with the widget, the fonts
+  and the licenses. It has no dependencies and no install scripts. The release
+  has the same package as a `.tgz` file.
+- CI and the release check the content of the npm package: only listed files, no
+  source maps, no paths of home folders and no secrets.
+
+### Changed
+
+- The build writes the browser bundle to `dist/sienna.js` and copies the fonts to
+  `dist/fonts/`. Before, the bundle was `dist/sienna-accessibility.umd.js`.
+
 ## [3.1.0] - 2026-12-31
 
 ### Changed

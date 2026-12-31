@@ -71,7 +71,7 @@ ${mitLicense}
 const targets = {
   esm: { format: 'esm', outfile: 'dist/sienna-accessibility.esm.js' },
   cjs: { format: 'cjs', outfile: 'dist/sienna-accessibility.cjs.js' },
-  umd: { format: 'iife', outfile: 'dist/sienna-accessibility.umd.js', globalName: 'SiennaAccessibility' }
+  umd: { format: 'iife', outfile: 'dist/sienna.js', globalName: 'SiennaAccessibility' }
 };
 
 const buildTarget = targets[targetFormat];
@@ -86,6 +86,8 @@ async function build() {
     await Promise.all(Object.values(targets).map(target =>
       esbuild.build({ ...baseConfig, ...target })
     ));
+    // The widget loads the font from "fonts/" next to its own file.
+    fs.cpSync('./fonts', './dist/fonts', { recursive: true });
     console.log(`✅ Build complete: ${buildTarget.outfile}`);
   }
 }
