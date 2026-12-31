@@ -11,6 +11,7 @@ import {
     pluginConfig
 } from "./globals/pluginConfig";
 import { changeLanguage } from "./i18n/changeLanguage";
+import { findLanguage } from "./i18n/Languages";
 
 export interface ISiennaOptions {
     lang?: string;
@@ -26,6 +27,9 @@ export default function sienna({
 
     Object.assign(pluginConfig, options);
     Object.assign(userSettings, savedSettings);
+
+    // First visit: the menu button needs the language before the menu opens.
+    userSettings.lang ??= findLanguage(options.lang);
     
     runAccessibility();
     renderWidget();

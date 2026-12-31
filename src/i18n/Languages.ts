@@ -54,6 +54,17 @@ export const LANGUAGES: ILanguage[] = [
   { code: "zh-Hant", label: "繁體中文 (Traditional Chinese)" }
 ];
 
+// Old ISO 639 codes that some browsers and pages still use.
+const LANGUAGE_ALIASES: Record<string, string> = { iw: "he" };
+
+// Returns the code as it is in LANGUAGES (for example "zh-Hans"), or "en" if
+// the language is not supported. Upper and lower case do not matter.
+export function findLanguage(lang?: string | null): string {
+  const wanted = String(lang || "").toLowerCase();
+  const code = LANGUAGE_ALIASES[wanted] ?? wanted;
+  return LANGUAGES.find(language => language.code.toLowerCase() === code)?.code ?? "en";
+}
+
 const locales = LANGUAGES.map(lang => lang.code);
 export interface ILanguage {
   code: string;

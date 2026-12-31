@@ -1,4 +1,5 @@
 import { t } from "@/i18n/translate";
+import { userSettings } from "@/globals/userSettings";
 import { speak, stopSpeaking } from "@/utils/speech";
 
 export default function toggleScreenReader(enable = false) {
@@ -8,9 +9,9 @@ export default function toggleScreenReader(enable = false) {
   }
 
   if (enable) {
-    speak(t("Sienna Screen Reader Enabled"));
+    speak(t("Sienna Screen Reader Enabled"), { lang: userSettings.lang });
   } else {
     stopSpeaking();
-    speak(t("Sienna Screen Reader Disabled"));
+    speak(t("Sienna Screen Reader Disabled"), { lang: userSettings.lang });
   }
 }

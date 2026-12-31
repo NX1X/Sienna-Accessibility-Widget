@@ -1,5 +1,7 @@
 import { t } from "../../i18n/translate";
 import { $widget } from "@/views/widget/widget";
+import { applyLanguage } from "@/i18n/direction";
+import { userSettings } from "@/globals/userSettings";
 
 function getTranslatedLabel(el: Element, defaultValue: string): string {
     const key = el.getAttribute("data-translate") || defaultValue;
@@ -12,6 +14,8 @@ function getTranslatedLabel(el: Element, defaultValue: string): string {
 }
 
 export default function translateWidget(): void {
+    applyLanguage($widget, userSettings.lang);
+
     $widget.querySelectorAll(".asw-card-title, .asw-translate").forEach((el) => {
         const text = el.textContent?.trim() || "";
         el.textContent = getTranslatedLabel(el, text);
@@ -19,6 +23,12 @@ export default function translateWidget(): void {
 
     $widget.querySelectorAll<HTMLElement>("[title]").forEach((el) => {
         const title = el.getAttribute("title") || "";
-        el.setAttribute("title", getTranslatedLabel(el, title));
+        const label = getTranslatedLabel(el, title);
+        el.setAttribute("title", label);
+
+        // Screen readers read aria-label, not title.
+        if (el.hasAttribute("aria-label")) {
+            el.setAttribute("aria-label", label);
+        }
     });
 }
