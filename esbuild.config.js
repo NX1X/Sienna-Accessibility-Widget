@@ -3,6 +3,14 @@ const fs = require('fs');
 const { minifyHtml } = require('./scripts/minify-html');
 
 const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf8'));
+// The MIT license asks for its full text in every copy. Many sites host only
+// the script file, so the text is in the file itself. Straight quotes keep the
+// comment ASCII.
+const mitLicense = fs.readFileSync('./LICENSE-MIT', 'utf8')
+  .trim()
+  .replace(/[\u201c\u201d]/g, '"')
+  .replace(/\r?\n/g, '\n * ')
+  .replace(/ +$/gm, '');
 const isWatch = process.argv.includes('--watch');
 const isMinify = process.argv.includes('--minify');
 
@@ -45,10 +53,15 @@ const baseConfig = {
   ],
   banner: {
     js: `/*!
- * Sienna Accessibility Widget v${packageJson.version}
- * (c) ${new Date().getFullYear()} ${packageJson.author}
- * License: ${packageJson.license}
+ * Sienna Accessibility Widget v${packageJson.version} (NX1X fork)
  * Home Page: ${packageJson.homepage}
+ * License: ${packageJson.license}
+ *
+ * Changes: Copyright 2026 NX1X, Apache License 2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Original work, MIT License:
+ * ${mitLicense}
  */`
   }
 };
