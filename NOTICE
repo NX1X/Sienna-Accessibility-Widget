@@ -1,0 +1,26 @@
+Sienna Accessibility Widget (NX1X fork)
+Copyright 2026 NX1X (https://nx1xlab.dev)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+--------------------------------------------------------------------------------
+Third-party components
+--------------------------------------------------------------------------------
+
+This product contains third-party work. Each part keeps its own license and is
+not relicensed under Apache-2.0.
+
+  - Sienna Accessibility Widget 2.1.0
+    Copyright 2025 Benny Luk, MIT License (see LICENSE-MIT)
+    https://github.com/bennyluk/Sienna-Accessibility-Widget
+    Commit 8948ff67b66fb102eabd7650c860f24ef3294578. This fork changes it.
+    See CHANGELOG.md for the changes.
+
+  - OpenDyslexic font, files in fonts/, not changed
+    Copyright (c) 2019 Abbie Gonzalez, SIL Open Font License 1.1
+    (see fonts/OpenDyslexic-OFL.txt)
+    https://github.com/antijingoist/opendyslexic
+    Commit 1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7.
+
+This fork is independent. Benny Luk and Sienna Accessibility (sienna.app) do not
+run or endorse it.

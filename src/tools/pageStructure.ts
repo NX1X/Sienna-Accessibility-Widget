@@ -1,5 +1,7 @@
 import { injectToolCSS } from "../utils/cssGenerator";
 import { t } from "../i18n/translate";
+import { applyLanguage } from "../i18n/direction";
+import { userSettings } from "../globals/userSettings";
 import visitIcon from "../icons/visitIcon";
 import toggle from "../views/menu/toggleMenu";
 import { HEADER_SELECTORS, LANDMARK_SELECTORS, LINKS_SELECTORS } from "../enum/Selectors";
@@ -123,15 +125,15 @@ export const pageStructureConfig = {
             margin-bottom: 0;
         }
         .asw-structure-nested-wrapper {
-            margin-left: 24px;
-            border-left: 2px solid rgba(8, 72, 202, 0.2);
-            padding-left: 12px;
+            margin-inline-start: 24px;
+            border-inline-start: 2px solid rgba(8, 72, 202, 0.2);
+            padding-inline-start: 12px;
             margin-top: -4px;
             margin-bottom: 4px;
             transition: border-color 0.3s ease;
         }
         .asw-structure-nested-wrapper:hover {
-            border-left-color: rgba(8, 72, 202, 0.4);
+            border-inline-start-color: rgba(8, 72, 202, 0.4);
         }
         .asw-structure-item {
             padding: 12px 16px;
@@ -147,7 +149,7 @@ export const pageStructureConfig = {
             box-shadow: 0 2px 8px rgba(0,0,0,0.02);
             border: 1px solid rgba(0,0,0,0.05);
             width: 100%;
-            text-align: left;
+            text-align: start;
             box-sizing: border-box;
             position: relative;
         }
@@ -226,6 +228,7 @@ export default function pageStructure(enable = false) {
 
     const modal = document.createElement('div');
     modal.className = 'asw-structure-modal';
+    applyLanguage(modal, userSettings.lang);
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'asw-structure-title');
@@ -390,7 +393,11 @@ export default function pageStructure(enable = false) {
 
         const textEl = document.createElement('span');
         textEl.className = 'asw-structure-text';
-        textEl.textContent = text;
+        // Page text can have another direction than the menu language. <bdi>
+        // isolates it and keeps the alignment of the menu.
+        const bdi = document.createElement('bdi');
+        bdi.textContent = text;
+        textEl.append(bdi);
 
         content.append(tagEl, textEl);
 

@@ -47,11 +47,16 @@
     "Reduces distractions for better focus.": "מפחית הסחות דעת לריכוז טוב יותר.",
     "Cognitive & Learning Profile": "פרופיל קוגניטיבי ולמידה",
     "Helpful tools for reading and comprehension.": "כלים שימושיים לקריאה והבנה.",
-    "Motor Impaired Profile": "פרופיל לעם לקות מוטורית",
+    "Motor Impaired Profile": "פרופיל לבעלי לקות מוטורית",
     "Optimizes the site for keyboard-only navigation.": "מייעל את האתר לניווט עם מקלדת בלבד.",
     "Headings": "כותרות",
     "Landmarks": "אבני דרך",
     "Links": "קישורים",
     "Focus element": "התמקד ברכיב",
-    "Visit link": "בקר בקישור"
+    "Visit link": "בקר בקישור",
+    "Select Language": "בחירת שפה",
+    "Sienna Screen Reader Enabled": "קורא המסך הופעל",
+    "Sienna Screen Reader Disabled": "קורא המסך כובה",
+    "Sorry, your browser does not support the Screen Reader feature (Speech Synthesis).": "הדפדפן שלך אינו תומך בקורא המסך (סינתזת דיבור).",
+    "Image Tooltips are designed for mouse-based navigation and are not supported on mobile devices.": "הסברים לתמונות מיועדים לניווט עם עכבר ואינם נתמכים במכשירים ניידים."
 }

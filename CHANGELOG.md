@@ -20,8 +20,52 @@ string as an npm release of `sienna-accessibility`. All npm releases from
 
 ## [Unreleased]
 
+## [2.1.0-nx1x.3] - 2026-12-31
+
+First public release.
+
+### Added
+
+- Right-to-left menu and Page Structure panel for Hebrew, Arabic, Persian and
+  Urdu. Before, the menu was right-to-left only if the page itself was.
+- Hebrew text for the language selector, the screen reader messages and the
+  message about image tooltips on mobile devices.
+- The old language code `iw` now selects Hebrew.
+- The OpenDyslexic font files in `fonts/`, and a zip bundle in each release with
+  the widget, the fonts and the licenses.
+- `NOTICE`, `SECURITY.md` and `CONTRIBUTING.md`.
+- A security workflow: gitleaks and zizmor. CodeQL and dependency review run
+  when the repository is public.
+- Build provenance attestations for releases from a public repository.
+
+### Changed
+
+- The license of this fork is now Apache-2.0. The original Sienna code stays
+  under MIT, in `LICENSE-MIT`. Earlier releases stay under MIT.
+- The header of `sienna.js` has the full MIT text and both copyright notices.
+- `package.json` and the README point to this repository.
+- eslint 10.13.0 to 10.16.0 and typescript-eslint 8.72.1 to 8.74.0. These
+  are the newest releases that are at least 14 days old. The lock file
+  also moves `@eslint/config-array` to 0.23.7 and `semver` to 7.8.6. The
+  update itself did not change the built `sienna.js`.
+
+### Fixed
+
+- Screen readers now get the names of the menu buttons in the menu language.
+  Before, `aria-label` stayed in English.
+- The menu button has its translated name before the menu opens the first time.
+- Simplified Chinese and Serbian (Cyrillic) can be selected again. Before, the
+  menu changed to English.
+- The screen reader messages use a voice of the menu language, if the browser
+  has one.
+- The Hebrew name of the Motor Impaired profile had a typing error.
+
 ### Security
 
+- `minimatch` override 11.0.10 to 11.0.25. It fixes GHSA-p9q2-3w37-w9wr and four
+  other advisories. `brace-expansion` moves to 5.1.6 and
+  `@isaacs/nonrecursive-glob-match` to 1.1.14. 11.0.25 is 6 days old and skips
+  the 14-day cooldown, because it is a security fix. Development tools only.
 - `minimatch` override 11.0.1 to 11.0.10. It fixes GHSA-cf2h-pxjq-68xw
   (high, fixed in 11.0.7), GHSA-c859-jr93-m5j4 (medium, fixed in 11.0.8)
   and GHSA-3924-r96c-gp9w (low, fixed in 11.0.10). 11.0.10 was published
@@ -34,13 +78,6 @@ string as an npm release of `sienna-accessibility`. All npm releases from
 - Both are development tools only. The released `sienna.js` contains
   neither. Lint, typecheck and build pass, and `npm audit` reports 0
   findings.
-
-### Changed
-
-- eslint 10.13.0 to 10.16.0 and typescript-eslint 8.72.1 to 8.74.0. These
-  are the newest releases that are at least 14 days old. The lock file
-  also moves `@eslint/config-array` to 0.23.7 and `semver` to 7.8.6. The
-  built `sienna.js` is byte for byte the same as before.
 
 ## [2.1.0-nx1x.2] - 2026-11-01
 

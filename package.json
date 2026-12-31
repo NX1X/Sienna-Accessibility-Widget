@@ -1,8 +1,8 @@
 {
   "name": "sienna-accessibility",
-  "version": "2.1.0-nx1x.2",
+  "version": "2.1.0-nx1x.3",
   "private": true,
-  "description": "Sienna: Accessibility Website Widget",
+  "description": "Self-hosted accessibility widget for websites, an open source fork of Sienna 2.1.0",
   "main": "dist/sienna-accessibility.cjs.js",
   "module": "dist/sienna-accessibility.esm.js",
   "unpkg": "dist/sienna-accessibility.umd.js",
@@ -17,14 +17,17 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bennyluk/Sienna-Accessibility-Widget.git"
+    "url": "git+https://github.com/NX1X/Sienna-Accessibility-Widget.git"
   },
   "author": "Benny Luk",
-  "license": "MIT",
+  "contributors": [
+    "NX1X (https://nx1xlab.dev)"
+  ],
+  "license": "Apache-2.0 AND MIT",
   "bugs": {
-    "url": "https://github.com/bennyluk/Sienna-Accessibility-Widget/issues"
+    "url": "https://github.com/NX1X/Sienna-Accessibility-Widget/issues"
   },
-  "homepage": "https://github.com/bennyluk/Sienna-Accessibility-Widget#readme",
+  "homepage": "https://github.com/NX1X/Sienna-Accessibility-Widget#readme",
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "esbuild": "0.28.2",
@@ -33,6 +36,6 @@
     "typescript-eslint": "8.74.0"
   },
   "overrides": {
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.25"
   }
 }

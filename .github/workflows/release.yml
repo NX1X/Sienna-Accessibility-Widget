@@ -1,7 +1,7 @@
 name: Release
 
 # Builds sienna.js from a version tag and publishes it as a GitHub release,
-# with sienna.js.sha256 and LICENSE. See "Cutting a release" in README.md.
+# with a zip bundle, checksums and the licenses. See "Cutting a release" in README.md.
 on:
   push:
     tags: ["v*"]
@@ -110,9 +110,15 @@ jobs:
         run: |
           mkdir release
           cp dist/sienna-accessibility.umd.js release/sienna.js
-          cp LICENSE release/LICENSE
+          cp LICENSE LICENSE-MIT NOTICE release/
+          # The bundle: one folder that a website can host as it is.
+          bundle="sienna-accessibility-${TAG#v}"
+          mkdir "$bundle"
+          cp -r release/sienna.js LICENSE LICENSE-MIT NOTICE fonts "$bundle/"
+          zip -rqX "release/$bundle.zip" "$bundle"
           (cd release && sha256sum sienna.js > sienna.js.sha256)
-          cat release/sienna.js.sha256
+          (cd release && sha256sum "$bundle.zip" > "$bundle.zip.sha256")
+          cat release/*.sha256
           # Release notes: the CHANGELOG.md section of this version.
           version="${TAG#v}"
           awk -v head="## [$version]" '
@@ -142,6 +148,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write # gh release create: create the release and upload its files
+      id-token: write # sign the build provenance
+      attestations: write # store the build provenance
     steps:
       - name: Download the release files
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -150,7 +158,16 @@ jobs:
 
       - name: Verify the checksum
         working-directory: release
-        run: sha256sum -c sienna.js.sha256
+        run: sha256sum -c -- *.sha256
+
+      # GitHub offers attestations for public repositories only.
+      - name: Attest the build provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            release/sienna.js
+            release/*.zip
 
       # --verify-tag stops if the tag is missing. The command also fails if
       # the release exists already, so published files are never replaced.
@@ -164,4 +181,4 @@ jobs:
             --verify-tag \
             --title "$TAG" \
             --notes-file release-notes.md \
-            release/sienna.js release/sienna.js.sha256 release/LICENSE
+            release/*

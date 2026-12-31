@@ -4,9 +4,9 @@
     "config:best-practices"
   ],
   "description": [
-    "Private copy of bennyluk/Sienna-Accessibility-Widget (MIT), maintained for nx1xlab.dev and blog.nx1xlab.dev.",
-    "Same supply-chain rules as the nx1xlab.dev repo: a 14-day cooldown for normal updates, no cooldown for security fixes, majors only on request.",
-    "Renovate merges minor, patch, digest and pin PRs of GitHub Actions by itself after every check passes, with a merge commit (no co-author lines). platformAutomerge is off: this private repo has no branch protection to hold GitHub auto-merge back.",
+    "Open source fork of bennyluk/Sienna-Accessibility-Widget 2.1.0 (MIT).",
+    "Supply-chain rules: a 14-day cooldown for normal updates, no cooldown for security fixes, majors only on request.",
+    "Renovate merges minor, patch, digest and pin PRs of GitHub Actions by itself after every check passes, with a merge commit (no co-author lines). platformAutomerge is off, so Renovate itself waits for every check.",
     "npm updates are never merged by Renovate: every npm package runs in the release job before or during the build of sienna.js, so each one can change the released file."
   ],
   "labels": [
@@ -35,11 +35,23 @@
   },
   "lockFileMaintenance": {
     "description": [
-      "Disabled on purpose, as in nx1xlab.dev: lock file maintenance lets npm pick the newest",
+      "Disabled on purpose: lock file maintenance lets npm pick the newest",
       "transitive versions with no publish-date check, so it cannot honour minimumReleaseAge."
     ],
     "enabled": false
   },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Container images in workflow env variables, pinned by tag and digest.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>docker)\\s+\\w+: (?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ]
+    }
+  ],
   "packageRules": [
     {
       "description": "Pin GitHub Actions to a full commit SHA and keep the version comment in sync.",

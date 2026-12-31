@@ -53,5 +53,10 @@
     "Landmarks": "Landmarks",
     "Links": "Links",
     "Focus element": "Focus element",
-    "Visit link": "Visit link"
+    "Visit link": "Visit link",
+    "Select Language": "Select Language",
+    "Sienna Screen Reader Enabled": "Sienna Screen Reader Enabled",
+    "Sienna Screen Reader Disabled": "Sienna Screen Reader Disabled",
+    "Sorry, your browser does not support the Screen Reader feature (Speech Synthesis).": "Sorry, your browser does not support the Screen Reader feature (Speech Synthesis).",
+    "Image Tooltips are designed for mouse-based navigation and are not supported on mobile devices.": "Image Tooltips are designed for mouse-based navigation and are not supported on mobile devices."
 }
